@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الخطة إلى الأثر</title>
+<meta name="claude:search" content="عرض تقديمي تفاعلي باللغة العربية لتصور منصة ذكاء التخطيط ودعم القرار لمكتب ضبط التخطيط. يتنقل المشاهد بين شرائح فيها مدينة متحركة، ولوحة مؤشرات قابلة للتصفية، وخريطة إنذار مبكر، ومحاكاة متابعة القرارات، ومساعد ذكي، ومشهد موشن جرافيك، وخطة 90 يومًا. داكن بلون البحر مع لمسات رملية ومرجانية، مثل عرض رؤية حكومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#072730;--bg2:#0b3641;--ink:#f3eee4;--mute:#a9c2c4;--sand:#d9bf8a;--acc:#ff6a4d;--ok:#3ccf91;--warn:#f2b441;--bad:#ff5a4f;--line:rgba(243,238,228,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,46px)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.sub{color:var(--mute)}
+.tag{align-self:flex-start;display:inline-block;font-size:13px;color:var(--sand);border:1px solid rgba(217,191,138,.4);padding:2px 12px;border-radius:99px}
+.demo{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#deck{position:fixed;inset:0}
+.s{position:absolute;inset:0;padding:clamp(18px,4vw,56px) clamp(16px,5vw,72px) 92px;display:flex;flex-direction:column;gap:18px;opacity:0;visibility:hidden;transform:translateX(-40px) scale(.98);transition:opacity .7s,transform .7s,visibility .7s;overflow-y:auto}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s.out{transform:translateX(40px) scale(.98)}
+.s .a{opacity:0}
+.s.on .a{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 200ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.bgimg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.bgimg img,.bgimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;animation:kb 26s ease-in-out infinite alternate}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,39,48,.2),var(--bg) 85%)}
+@keyframes kb{to{transform:scale(1.12) translateX(-2%)}}
+nav#bar{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;gap:10px;padding:0 18px;background:linear-gradient(0deg,rgba(4,24,30,.95),rgba(4,24,30,0));z-index:9}
+nav#bar button{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;min-width:44px;height:44px;padding:0 14px}
+nav#bar button:hover{background:rgba(255,255,255,.14)}
+#prog{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--acc));transition:width .6s}
+#num{font-size:14px;color:var(--mute);min-width:56px;text-align:center}
+#dots{display:flex;gap:6px}
+#dots b{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}
+#dots b.on{background:var(--acc)}
+@media(max-width:700px){#dots{display:none}}
+</style>
+
+<div id="deck">
+
+<!-- 1 Opening -->
+<section class="s" id="s1">
+<style>
+#s1{justify-content:center}
+#city{position:absolute;inset:auto 0 64px 0;width:100%;height:46%;z-index:-1;opacity:.6}
+#city .b{fill:url(#gb);stroke:rgba(217,191,138,.55);stroke-width:1.2;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.on #city .b{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d)*70ms)}
+@keyframes rise{to{transform:scaleY(1)}}
+#city .w{fill:#ffd98a;opacity:0}
+.on #city .w{animation:win 3s ease-in-out infinite;animation-delay:calc(var(--d)*130ms + 1.5s)}
+@keyframes win{0%,100%{opacity:.1}50%{opacity:.9}}
+#city .net{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:3000;stroke-dashoffset:3000;opacity:.85}
+.on #city .net{animation:draw 3.5s 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#city .pt{fill:var(--acc)}
+.on #city .pt{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.hero h1{font-size:clamp(40px,7vw,96px);line-height:1.02}
+.hero h1 span{color:var(--sand)}
+.hero{max-width:820px;display:flex;flex-direction:column;gap:16px}
+</style>
+<div class="bgimg"><img src="media/a1.jpg" alt="" onerror="this.remove()"><video src="media/film.mp4" autoplay muted loop playsinline preload="auto" onerror="this.remove()" onloadeddata="this.previousElementSibling&&this.previousElementSibling.remove()"></video></div>
+<svg id="city" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="hero">
+<span class="tag a">مكتب ضبط التخطيط · مركز التخطيط العمراني والتراخيص</span>
+<h1 class="a" style="--i:1">من الخطة<br><span>إلى الأثر</span></h1>
+<p class="a sub" style="--i:2;font-size:clamp(17px,1.8vw,22px)">تصور لمنصة ذكاء التخطيط ودعم القرار: كيف نعرف مبكرًا أن الخطة تحقق هدفها، ونتدخل قبل التعثر.</p>
+<p class="a" style="--i:3">م. أكرم الجندي <span class="sub">· أخصائي تطوير المواصفات والمقاييس</span></p>
+</div>
+</section>
+
+<!-- 2 Understanding the office -->
+<section class="s" id="s2">
+<style>
+#s2 .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;flex:1}
+@media(max-width:860px){#s2 .wrap{grid-template-columns:1fr}}
+#orbit{width:100%;max-width:520px;aspect-ratio:1;margin:auto;position:relative}
+#orbit svg{position:absolute;inset:0;width:100%;height:100%}
+#orbit .ring{fill:none;stroke:var(--line);stroke-dasharray:4 8}
+.on #orbit .spin{animation:spin 60s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#13505d,#0b3641);border:1px solid var(--sand);display:grid;place-items:center;text-align:center;padding:12px;font-weight:700;font-size:clamp(13px,1.4vw,17px);box-shadow:0 0 60px rgba(217,191,138,.25)}
+.node{position:absolute;width:30%;transform:translate(50%,-50%);text-align:center;background:rgba(11,54,65,.92);border:1px solid var(--line);border-radius:14px;padding:8px;font-size:13px}
+.node b{display:block;color:var(--sand);font-size:14px}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rel div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.rel h3{font-size:15px;color:var(--sand);margin-bottom:6px}
+.goal{border-inline-start:3px solid var(--acc);padding-inline-start:14px;font-size:clamp(16px,1.5vw,19px)}
+</style>
+<span class="tag a">فهم المكتب</span>
+<div class="wrap">
+<div>
+<h2 class="a" style="--i:1">مكتب واحد… بخمس قبعات</h2>
+<p class="a goal" style="--i:2;margin-top:16px">الهدف: ضمان الالتزام بخطط الإطار العمراني المعتمدة، وتمكين الإدارة العليا من قرارات مبنية على متابعة دقيقة لتقدم التنفيذ واستكماله.</p>
+<div class="rel a" style="--i:3">
+<div><h3>علاقات داخلية</h3>الإدارة العليا · الاستراتيجية والاستشارات · جميع قطاعات المركز وإداراته</div>
+<div><h3>علاقات خارجية</h3>مكتب أبوظبي التنفيذي · الجهات المحلية والاتحادية · البلديات · المطورون والمستثمرون · المنظمات الدولية</div>
+</div>
+</div>
+<div id="orbit" class="a" style="--i:2">
+<svg viewBox="0 0 100 100"><g class="spin"><circle class="ring" cx="50" cy="50" r="38"/><circle cx="50" cy="12" r="1.4" fill="#ff6a4d"/><circle cx="88" cy="50" r="1" fill="#d9bf8a"/></g></svg>
+<div class="core">ضمان تحقيق الخطط لأهدافها</div>
+</div>
+</div>
+</section>
+
+<!-- 3 Responsibilities -->
+<section class="s" id="s3">
+<style>
+#ax{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#ax button{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:start;min-height:96px;transition:.3s}
+#ax button b{display:block;font-size:28px;color:var(--sand);line-height:1}
+#ax button.on,#ax button:hover{background:var(--sand);color:#072730;border-color:var(--sand)}
+#ax button.on b,#ax button:hover b{color:#072730}
+#tasks{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:18px;flex:1;min-height:180px}
+#tasks h3{color:var(--sand);margin-bottom:8px;font-size:20px}
+#tasks li{margin:6px 0;animation:up .5s both}
+#tasks .add{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,106,77,.12);border:1px solid rgba(255,106,77,.35)}
+</style>
+<span class="tag a">الاختصاصات الـ15 في 7 محاور</span>
+<h2 class="a" style="--i:1">خمسة عشر اختصاصًا… وقيمة مضافة لكل محور</h2>
+<div id="ax" class="a" style="--i:2"></div>
+<div id="tasks" class="a" style="--i:3"></div>
+</section>
+
+<!-- 4 Output vs impact -->
+<section class="s" id="s4">
+<style>
+#s4 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-items:stretch}
+@media(max-width:800px){#s4 .two{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:20px}
+.big{font-size:clamp(46px,6vw,84px);font-weight:700;line-height:1}
+.pbar{height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--ok);border-radius:10px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+#gauge{width:100%;max-width:320px;margin:auto}
+#imp-slider{width:100%;accent-color:var(--acc);height:44px}
+.lesson{font-size:clamp(18px,1.9vw,24px);text-align:center;padding:14px;border-radius:16px;background:linear-gradient(90deg,rgba(217,191,138,.15),rgba(255,106,77,.15))}
+</style>
+<span class="tag a">الفكرة المحورية</span>
+<h2 class="a" style="--i:1">اكتمال المشروع ≠ تحقق الأثر</h2>
+<div class="two">
+<div class="card a" style="--i:2"><h3>مؤشر التنفيذ: خدمة التراخيص الإلكترونية</h3><div class="big" id="out-n">0%</div><div class="pbar"><i id="out-b"></i></div><p class="sub">المشروع أُطلق في موعده. تقرير التنفيذ التقليدي يقول: نجاح.</p></div>
+<div class="card a" style="--i:3"><h3>مؤشر الأثر: مدة إصدار الترخيص</h3>
+<svg id="gauge" viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="rgba(243,238,228,.14)" stroke-width="16" stroke-linecap="round"/><path id="g-arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#ff5a4f" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 1.5s,stroke .5s"/><text id="g-t" x="100" y="96" text-anchor="middle" fill="#f3eee4" font-size="34" font-weight="700">8 أيام</text><text x="100" y="116" text-anchor="middle" fill="#a9c2c4" font-size="11">المستهدف: 5 أيام</text></svg>
+<label class="sub" for="imp-slider">المدة الفعلية لإصدار الترخيص</label><input id="imp-slider" type="range" min="3" max="12" value="8">
+<p id="imp-msg" class="sub"></p></div>
+</div>
+<p class="lesson a" style="--i:4">المكتب لا يقيس «هل انتهينا؟» فقط، بل «هل تغيّر شيء على أرض الواقع؟»</p>
+</section>
+
+<!-- 5 Data model -->
+<section class="s" id="s5">
+<style>
+#lay{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.ly{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative;overflow:hidden}
+@media(max-width:700px){.ly{grid-template-columns:1fr}}
+.ly h3{font-size:19px;color:var(--sand)}
+.ly .ch{display:flex;flex-wrap:wrap;gap:8px}
+.ly .ch span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px}
+.ly::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(217,191,138,.12),transparent);transform:translateX(100%)}
+.on .ly::after{animation:sweep 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*400ms)}
+@keyframes sweep{to{transform:translateX(-100%)}}
+.ly.top{border-color:var(--acc);background:rgba(255,106,77,.08)}
+.arrow{text-align:center;color:var(--acc);font-size:20px;line-height:1}
+</style>
+<span class="tag a">منظومة البيانات</span>
+<h2 class="a" style="--i:1">مصدر واحد موثوق… من البيانات إلى القرار</h2>
+<div id="lay">
+<div class="ly a" style="--i:2"><h3>مصادر البيانات</h3><div class="ch"><span>الخطة الخمسية</span><span>الجهات المالكة</span><span>توجيهات ADEO</span><span>البلديات</span><span>الأنظمة القائمة</span><span>الخرائط</span></div></div>
+<div class="arrow a" style="--i:3">↓</div>
+<div class="ly a" style="--i:3"><h3>بيانات موحدة وموثوقة</h3><div class="ch"><span>مالك واضح لكل رقم</span><span>تحقق من الجودة</span><span>تحديث منتظم</span></div></div>
+<div class="arrow a" style="--i:4">↓</div>
+<div class="ly a" style="--i:4"><h3>طبقة الذكاء</h3><div class="ch"><span>تحليل الفجوات</span><span>التنبؤ بالتعثر</span><span>الإنذار المبكر</span><span>قياس الأثر</span></div></div>
+<div class="arrow a" style="--i:5">↓</div>
+<div class="ly top a" style="--i:5"><h3>القرار</h3><div class="ch"><span>لوحة الإدارة العليا</span><span>تقارير استراتيجية</span><span>تكليفات ومتابعة</span><span>تصعيد في الوقت المناسب</span></div></div>
+</div>
+</section>
+
+<!-- 6 Dashboard -->
+<section class="s" id="s6">
+<style>
+#s6{gap:12px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;flex:1}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}}
+.side{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:700;color:var(--sand);margin-bottom:10px;line-height:1.3}.logo small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+#mods button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:9px 10px;font-size:14px;color:var(--mute)}
+#mods button.on{background:rgba(217,191,138,.15);color:var(--ink)}
+#mods button i{font-style:normal;font-size:12px;opacity:.6}
+.appm{display:flex;flex-direction:column;gap:12px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.flt button,.flt select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;height:40px;padding:0 12px;color:var(--ink);font:inherit;font-size:14px}
+.flt select option{background:#0b3641}
+.flt button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:start;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1}
+.kpi .t{font-size:13px;color:var(--mute)}
+.kpi .g{font-size:12px;color:var(--c)}
+.kpi.click{cursor:pointer}.kpi.click:hover{background:rgba(255,255,255,.09)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.panel{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:12px}
+.panel h3{font-size:15px;color:var(--sand);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--mute);font-weight:400;text-align:start;padding:6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.05)}
+tr.r{cursor:pointer}tr.r:hover td{background:rgba(255,255,255,.06)}
+.mini{height:8px;background:var(--line);border-radius:6px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle;position:relative}
+.mini i{display:block;height:100%;transition:width .8s}
+.mini u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+.st{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.bars div{display:grid;grid-template-columns:120px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--sand);transition:width .8s}
+#drill{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:20;padding:16px}
+#drill.on{display:grid}
+#drill .box{background:#0b3641;border:1px solid var(--sand);border-radius:20px;padding:22px;max-width:560px;width:100%;animation:up .4s both}
+#drill dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0}
+#drill dt{color:var(--mute)}
+#drill .acts{display:flex;gap:10px;flex-wrap:wrap}
+#drill .acts button{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:12px;height:44px;padding:0 16px}
+#drill .acts .p{background:var(--acc);border-color:var(--acc);color:#fff}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ok);color:#06251c;padding:10px 18px;border-radius:12px;opacity:0;transition:.4s;z-index:30;font-weight:600}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<div class="app"><aside class="side"><div class="logo">منصة ذكاء التخطيط<small>نموذج استعراضي</small></div><div id="mods"></div></aside><div class="appm">
+<div class="dhead">
+<div><span class="tag">لوحة القيادة التنفيذية</span> <span class="demo">بيانات توضيحية</span><h2 style="font-size:clamp(22px,2.6vw,34px);margin-top:6px" id="d-title">أين نحن من الخطة الخمسية اليوم؟</h2></div>
+<div class="flt"><button data-f="all" class="on">كل المشاريع</button><button data-f="late">المتأخرة فقط</button><button data-f="risk">المعرضة للتعثر</button><select id="f-own" aria-label="الجهة"><option value="">كل الجهات</option></select></div>
+</div>
+<div id="kpis"></div>
+<div class="dgrid">
+<div class="panel"><h3>المشاريع ذات الأولوية</h3><div style="overflow-x:auto"><table><thead><tr><th>المشروع</th><th>الجهة</th><th>الإنجاز / المخطط</th><th>الحالة</th></tr></thead><tbody id="ptb"></tbody></table></div></div>
+<div class="panel"><h3>متوسط الإنجاز حسب الجهة</h3><div class="bars" id="obars"></div><h3 style="margin-top:14px">الإجراءات المصدرة من اللوحة</h3><div id="log" class="sub" style="font-size:13px">لا يوجد بعد</div></div>
+</div>
+</div></div>
+</section>
+
+<!-- 7 Map + early warning -->
+<section class="s" id="s7">
+<style>
+#s7 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;flex:1}
+@media(max-width:860px){#s7 .two{grid-template-columns:1fr}}
+#map{width:100%;height:100%;min-height:300px;background:radial-gradient(circle at 60% 40%,#0f4552,#082c35);border-radius:20px;border:1px solid var(--line)}
+#map .land{fill:#164f5c;stroke:rgba(217,191,138,.5);stroke-width:1}
+#map .land:hover{fill:#1d6170}
+#map text{fill:var(--mute);font-size:13px}
+#map .pin circle.h{animation:halo 2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.rules li{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-inline-start:3px solid var(--c);list-style:none}
+.rules{padding:0;margin:0}
+#pinfo{min-height:60px;padding:12px;border-radius:12px;background:rgba(255,106,77,.1);border:1px solid rgba(255,106,77,.3);font-size:14px}
+</style>
+<span class="tag a">ربط جغرافي + إنذار مبكر</span>
+<h2 class="a" style="--i:1">نرى التعثر قبل أن يحدث… وعلى الخريطة</h2>
+<div class="two">
+<svg id="map" class="a" style="--i:2" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="a" style="--i:3;display:flex;flex-direction:column;gap:12px">
+<div id="pinfo"><b>كل مشروع في موقعه</b><br><span class="sub">حالة التنفيذ والأثر والجهة المسؤولة لكل نقطة على الخريطة.</span></div>
+<h3 style="color:var(--sand);font-size:17px">إشارات الإنذار المبكر</h3>
+<ul class="rules">
+<li style="--c:var(--bad)">اتساع الفجوة بين الإنجاز الفعلي والمخطط</li>
+<li style="--c:var(--warn)">انقطاع تدفق البيانات من الجهة المالكة</li>
+<li style="--c:var(--warn)">ثبات مؤشر الأثر رغم تقدم التنفيذ</li>
+<li style="--c:var(--bad)">قرارات وتكليفات متجاوزة لمواعيدها</li>
+</ul>
+<p class="demo">مواقع ومشاريع توضيحية</p>
+</div>
+</div>
+</section>
+
+<!-- 7b AI -->
+<section class="s" id="sai">
+<style>
+#sai .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;flex:1;align-items:stretch}
+@media(max-width:900px){#sai .two{grid-template-columns:1fr}}
+#fc,#map{direction:ltr}#fc{width:100%;height:100%;min-height:280px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:20px}
+#fc .ln{fill:none;stroke-width:3;stroke-linecap:round}
+#fc .dr{stroke-dasharray:1200;stroke-dashoffset:1200}
+.on #fc .dr{animation:draw 2.4s .5s ease forwards}
+.on #fc .dr2{animation-delay:2.4s}
+#fc .band{opacity:0}.on #fc .band{animation:fade 1s 2.6s forwards}
+#fc .mk{opacity:0}.on #fc .mk{animation:fade .6s 3.6s forwards}
+@keyframes fade{to{opacity:1}}
+#fc text{font-size:13px;fill:var(--mute)}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.caps{grid-template-columns:1fr}}
+.cap{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.cap b{display:block;color:var(--sand);margin-bottom:4px}
+.cap p{font-size:14px;color:var(--mute)}
+</style>
+<span class="tag a">ثورة الذكاء الاصطناعي</span>
+<h2 class="a" style="--i:1">من رصد ما حدث… إلى توقّع ما سيحدث</h2>
+<div class="two">
+<svg id="fc" class="a" style="--i:2" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet">
+<g stroke="rgba(243,238,228,.08)"><line x1="50" y1="60" x2="580" y2="60"/><line x1="50" y1="130" x2="580" y2="130"/><line x1="50" y1="200" x2="580" y2="200"/><line x1="50" y1="270" x2="580" y2="270"/></g>
+<text x="40" y="64" text-anchor="end">100%</text><text x="40" y="204" text-anchor="end">50%</text><text x="40" y="294" text-anchor="end">0%</text>
+<path class="ln dr" stroke="#d9bf8a" stroke-dasharray="6 6" d="M50 290 L580 60" style="stroke-dasharray:6 6;stroke-dashoffset:0;opacity:.7"/>
+<path class="band" fill="rgba(255,90,79,.15)" d="M330 196 L580 120 L580 210 L330 204Z"/>
+<path class="ln dr" stroke="#3ccf91" d="M50 290 L120 262 L190 238 L260 214 L330 200"/>
+<path class="ln dr dr2" stroke="#ff5a4f" stroke-dasharray="8 7" d="M330 200 L400 186 L470 176 L580 165"/>
+<g class="mk"><circle cx="470" cy="176" r="8" fill="#ff5a4f"/><line x1="470" y1="176" x2="470" y2="96" stroke="#ff5a4f"/><rect x="368" y="62" width="204" height="34" rx="10" fill="#ff5a4f"/><text x="470" y="84" text-anchor="middle" fill="#fff" style="fill:#fff;font-weight:700">تعثر متوقع قبل حدوثه بأسابيع</text></g>
+<text x="330" y="320" text-anchor="middle">اليوم</text><text x="140" y="320" text-anchor="middle" style="fill:#3ccf91">الإنجاز الفعلي</text><text x="500" y="320" text-anchor="middle" style="fill:#ff5a4f">التوقع</text><text x="560" y="50" text-anchor="end" style="fill:#d9bf8a">المخطط</text>
+</svg>
+<div class="caps a" style="--i:3">
+<div class="cap"><b>التنبؤ بالتعثر</b><p>احتمال تأخر كل مشروع قبل وقوعه، لا بعده.</p></div>
+<div class="cap"><b>تحليل الفجوات</b><p>الخطة مقابل التنفيذ مقابل الأثر، في قراءة واحدة.</p></div>
+<div class="cap"><b>قراءة التقارير والمحاضر</b><p>استخراج التحديات المتكررة والالتزامات من مئات الصفحات.</p></div>
+<div class="cap"><b>محاكاة السيناريوهات</b><p>ماذا لو تأخر اعتماد أو تغيرت أولوية؟ الأثر على الخطة كاملة.</p></div>
+<div class="cap"><b>جودة البيانات</b><p>كشف الأرقام غير المنطقية والبيانات الناقصة تلقائيًا.</p></div>
+<div class="cap"><b>أولويات التدخل</b><p>ترتيب المشاريع حسب الخطر والأثر لتوجيه الجهد حيث يلزم.</p></div>
+</div>
+</div>
+<p class="demo a" style="--i:4">منحنى توضيحي</p>
+</section>
+
+<!-- 8 Decision tracker -->
+<section class="s" id="s8">
+<style>
+#steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative;margin-top:10px}
+@media(max-width:860px){#steps{grid-template-columns:1fr 1fr}}
+.stp{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:14px;transition:.5s;opacity:.45}
+.stp b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--line);margin-bottom:8px;transition:.5s}
+.stp.done{opacity:1;border-color:var(--ok)}
+.stp.done b{background:var(--ok);color:#06251c}
+.stp.cur{opacity:1;border-color:var(--acc);transform:translateY(-6px);box-shadow:0 10px 30px rgba(255,106,77,.25)}
+.stp.cur b{background:var(--acc)}
+.stp.alarm{border-color:var(--bad);animation:shake .5s 2}
+@keyframes shake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+#run{background:var(--acc);border:0;border-radius:14px;height:52px;padding:0 26px;color:#fff;font-weight:700;align-self:flex-start}
+#dlog{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;min-height:120px;flex:1}
+#dlog div{animation:up .4s both;padding:3px 0}
+#dlog time{color:var(--sand);margin-inline-end:8px}
+</style>
+<span class="tag a">متابعة القرارات والتوجيهات</span>
+<h2 class="a" style="--i:1">من توجيه ADEO إلى أثر مُغلق… دون أن يضيع شيء</h2>
+<button id="run" class="a" style="--i:2">▶ محاكاة إصدار تكليف</button>
+<div id="steps" class="a" style="--i:3"></div>
+<div id="dlog" class="a" style="--i:4"><span class="sub">سجل الحدث يظهر هنا…</span></div>
+</section>
+
+<!-- 9 AI assistant -->
+<section class="s" id="s9">
+<style>
+#s9 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;flex:1;align-items:center}
+@media(max-width:860px){#s9 .two{grid-template-columns:1fr}}
+.chat{background:#0a303a;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:360px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15px;animation:up .4s both}
+.msg.u{align-self:flex-start;background:var(--sand);color:#072730;border-end-start-radius:4px}
+.msg.b{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--line);border-end-end-radius:4px;white-space:pre-line}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;font-size:14px;text-align:start}
+.qs button:hover{border-color:var(--sand)}
+.typing::after{content:"▍";animation:pulse 1s infinite}
+</style>
+<span class="tag a">المساعد الذكي</span>
+<div class="two">
+<div><h2 class="a" style="--i:1">مساعد ذكي يفهم لغة المكتب</h2><p class="sub a" style="--i:2;margin:14px 0">يلخّص تقارير الجهات، ويستخرج التحديات المتكررة، ويقترح أولويات التدخل، مع الإشارة للمصدر. القرار يبقى للإنسان.</p>
+<div class="qs a" style="--i:3" id="qs"></div></div>
+<div class="chat a" style="--i:2" id="chat"><div class="msg b">مساعد مكتب ضبط التخطيط: أسئلة الإدارة العليا تُجاب في ثوانٍ، مع الإشارة إلى المصدر.</div></div>
+</div>
+</section>
+
+<!-- 10 Motion graphic -->
+<section class="s" id="s10">
+<style>
+#mg-wrap{position:relative;flex:1;min-height:320px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#051e25}
+#mg{width:100%;height:100%;display:block}
+#mg-cap{position:absolute;inset:auto 0 0 0;padding:18px 24px;font-size:clamp(18px,2.2vw,28px);font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+#mg-play{position:absolute;top:16px;inset-inline-start:16px;background:var(--acc);border:0;border-radius:12px;height:44px;padding:0 18px;color:#fff;font-weight:700}
+#mg-t{position:absolute;top:24px;inset-inline-end:20px;color:var(--mute);font-size:14px}
+</style>
+<span class="tag a">مشهد موشن جرافيك · 15 ثانية</span>
+<h2 class="a" style="--i:1">رحلة البيانات: من الجهات إلى القرار إلى المدينة</h2>
+<div id="mg-wrap" class="a" style="--i:2"><canvas id="mg"></canvas><button id="mg-play">▶ تشغيل</button><span id="mg-t">0.0 / 15 ث</span><div id="mg-cap"></div></div>
+</section>
+
+<!-- 11 Vision gallery -->
+<section class="s" id="s11">
+<style>
+#gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:340px}
+@media(max-width:800px){#gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+#gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line);min-height:150px;background:linear-gradient(135deg,#0e4250,#1b5f6b 50%,#2b3f52)}
+#gal figure:first-child{grid-row:span 2}
+#gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+#gal figure:hover img{transform:scale(1.07)}
+#gal figcaption{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-size:14px}
+</style>
+<span class="tag a">الرؤية</span>
+<h2 class="a" style="--i:1">كيف يبدو مكتب ضبط التخطيط بعد التحول؟</h2>
+<div id="gal" class="a" style="--i:2">
+<figure><img src="media/a2.jpg" alt="" onerror="this.remove()"><figcaption>غرفة قيادة واحدة لكل خطط الإمارة</figcaption></figure>
+<figure><img src="media/a3.jpg" alt="" onerror="this.remove()"><figcaption>توأم رقمي للمدينة والمشاريع</figcaption></figure>
+<figure><img src="media/a4.jpg" alt="" onerror="this.remove()"><figcaption>مجتمعات جديدة على أرض الواقع</figcaption></figure>
+<figure style="grid-column:span 2"><img src="media/5.jpg" alt="" onerror="this.remove()"><figcaption>لوحة الإدارة العليا في قاعة الاجتماعات</figcaption></figure>
+</div>
+</section>
+
+<!-- 12 Why me -->
+<section class="s" id="s12">
+<style>
+#fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.fit{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:.3s}
+.fit:hover{border-color:var(--sand);transform:translateY(-3px)}
+.fit small{color:var(--mute)}
+.fit b{color:var(--sand)}
+.cnt{display:flex;flex-wrap:wrap;gap:24px;margin:4px 0}
+.cnt div{font-size:14px;color:var(--mute)}
+.cnt b{display:block;font-size:clamp(32px,4vw,52px);color:var(--ink);line-height:1}
+</style>
+<span class="tag a">لماذا أنا؟</span>
+<h2 class="a" style="--i:1">ما يحتاجه المكتب… موجود في خبرتي العملية</h2>
+<div class="cnt a" style="--i:2"><div><b data-n="15">0</b>اختصاصًا أفهم كيف أحولها لمؤشرات</div><div><b data-n="10">0</b>مجالات خبرة متقاطعة مع المكتب</div><div><b data-n="3">0</b>أشهر لأول نتيجة ملموسة</div></div>
+<div id="fit" class="a" style="--i:3"></div>
+</section>
+
+<!-- 13 Roadmap -->
+<section class="s" id="s13">
+<style>
+#rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:10px;flex:1;align-content:center}
+@media(max-width:1000px){#rm{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#rm{grid-template-columns:1fr}}
+.q{border-radius:18px;padding:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
+.q .d{font-size:13px;color:var(--mute)}
+.q .n{font-size:clamp(26px,2.6vw,36px);font-weight:700;color:var(--sand);line-height:1}
+.q h3{font-size:17px}
+.q ul{margin:0;padding-inline-start:18px;font-size:14px;color:var(--mute)}
+.q .o{margin-top:auto;padding:10px;border-radius:12px;background:rgba(217,191,138,.1);font-size:13px}
+.q .o b{color:var(--sand);display:block;font-size:12px}
+.q.qw{border-color:var(--ok)}
+.q .win{position:absolute;top:-11px;inset-inline-end:12px;background:var(--ok);color:#06251c;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.q.y2{background:linear-gradient(160deg,rgba(255,106,77,.14),rgba(255,255,255,.03));border-color:rgba(255,106,77,.5)}
+.q.y2 .n{color:var(--acc)}
+</style>
+<span class="tag a">خارطة الطريق</span>
+<h2 class="a" style="--i:1">سنة تأسيس بأربعة مخرجات… وسنة تطوير</h2>
+<div id="rm">
+<div class="q qw a" style="--i:2"><span class="win">Quick Win</span><span class="d">الأشهر 1–3</span><span class="n">الربع 1</span><h3>التأسيس ونتيجة سريعة</h3><ul><li>دراسة الوضع الراهن والفجوات</li><li>سجل موحد للمشاريع والجهات المالكة</li><li>لوحة تنفيذية لخمسة مشاريع ذات أولوية</li></ul><p class="o"><b>المخرج</b>تقرير الوضع الراهن + لوحة تجريبية تعمل ببيانات حقيقية</p></div>
+<div class="q a" style="--i:3"><span class="d">الأشهر 4–6</span><span class="n">الربع 2</span><h3>البناء</h3><ul><li>كامل مشاريع الخطة الخمسية</li><li>مؤشرات التنفيذ والأثر</li><li>متابعة قرارات ADEO</li></ul><p class="o"><b>المخرج</b>منصة متابعة موحدة لمحفظة الخطة الخمسية</p></div>
+<div class="q a" style="--i:4"><span class="d">الأشهر 7–9</span><span class="n">الربع 3</span><h3>الذكاء والإنذار المبكر</h3><ul><li>الإنذار المبكر والربط الجغرافي</li><li>تحليل الفجوات</li><li>المساعد الذكي والتقارير الآلية</li></ul><p class="o"><b>المخرج</b>نظام إنذار مبكر وتقارير ذكية للإدارة العليا</p></div>
+<div class="q a" style="--i:5"><span class="d">الأشهر 10–12</span><span class="n">الربع 4</span><h3>التكامل والتقييم</h3><ul><li>التكامل مع الأنظمة القائمة</li><li>قياس الأثر على مستوى الإمارة</li><li>بناء قدرات فريق المكتب</li></ul><p class="o"><b>المخرج</b>التقرير الاستراتيجي السنوي وتقييم شامل للسنة الأولى</p></div>
+<div class="q y2 a" style="--i:6"><span class="d">الأشهر 13–24</span><span class="n">السنة 2</span><h3>التحسين والتطوير</h3><ul><li>التنبؤ بالتعثر ومحاكاة السيناريوهات</li><li>التوأم الرقمي للخطط والمشاريع</li><li>توسيع الأتمتة ورفع جودة البيانات</li><li>مراجعة الحوكمة والتحسين المستمر</li></ul><p class="o"><b>المخرج</b>مكتب يعمل بالتنبؤ لا بردّ الفعل</p></div>
+</div>
+<p class="demo a" style="--i:7">المدد مرتبطة بإتاحة البيانات والموافقات اللازمة.</p>
+</section>
+
+<!-- 13b Gantt -->
+<section class="s" id="sg">
+<style>
+#sg{gap:12px}#sg h2{font-size:clamp(22px,2.6vw,36px)}#gt{display:grid;grid-template-columns:minmax(230px,4.4fr) repeat(24,minmax(0,1fr));row-gap:8px;align-items:center;font-size:12.5px;position:relative}
+#gt .h{color:var(--mute);text-align:center;font-size:11px}
+#gt .yr{text-align:center;font-weight:700;padding:3px 0;border-radius:10px;font-size:13px}
+#gt .y1{background:rgba(217,191,138,.14);color:var(--sand)}#gt .y2{background:rgba(255,106,77,.14);color:var(--acc)}
+#gt .qh{text-align:center;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+#gt .lb{padding-inline-end:10px;line-height:1.2}
+#gt .br{height:16px;border-radius:9px;background:var(--c,var(--sand));transform:scaleX(0);transform-origin:var(--o,right)}
+.on #gt .br{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 500ms)}
+@keyframes grow{to{transform:scaleX(1)}}
+#gt .ms{justify-self:center;width:11px;height:11px;background:var(--ink);transform:rotate(45deg);border-radius:2px;box-shadow:0 0 0 3px rgba(217,191,138,.35)}
+#gt .ml{font-size:11px;color:var(--sand);text-align:center;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:5px;margin-inline-end:6px;vertical-align:middle}
+</style>
+<span class="tag a">الجدول الزمني</span>
+<h2 class="a" style="--i:1">24 شهرًا… ومخرج واضح كل ثلاثة أشهر</h2>
+<div id="gt" class="a" style="--i:2"></div>
+<div class="legend a" style="--i:3"><span><i style="background:#3ccf91"></i>Quick Win</span><span><i style="background:#d9bf8a"></i>السنة الأولى: التأسيس</span><span><i style="background:#ff6a4d"></i>السنة الثانية: التحسين والتطوير</span><span>◆ مخرج ربع سنوي</span></div>
+</section>
+
+<!-- 14 Closing -->
+<section class="s" id="s14">
+<style>
+#s14{justify-content:center;align-items:center;text-align:center}
+#s14 h2{font-size:clamp(34px,5.5vw,76px)}
+#s14 h2 span{color:var(--sand)}
+.seal{width:140px;height:140px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;font-size:44px;position:relative}
+.seal::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--acc)}
+.on .seal::before{animation:spin 18s linear infinite}
+</style>
+<div class="bgimg"><img src="media/a1.jpg" alt="" onerror="this.remove()"></div>
+<div class="seal a">✓</div>
+<h2 class="a" style="--i:1">خطة واضحة. بيانات موثوقة.<br><span>أثر يمكن قياسه.</span></h2>
+<p class="a sub" style="--i:2;font-size:20px;max-width:700px">جاهز أن أبدأ من الأسبوع الأول بفهم احتياجاتكم، وأن أقدّم أول نتيجة ملموسة خلال ثلاثة أشهر.</p>
+<p class="a" style="--i:3">م. أكرم الجندي</p>
+</section>
+
+</div>
+
+<nav id="bar">
+<button id="prev" aria-label="السابق">→</button>
+<button id="next" aria-label="التالي">←</button>
+<span id="num">1 / 14</span>
+<div id="prog"><i></i></div>
+<div id="dots"></div>
+<button id="lang" aria-label="English / عربي">EN</button>
+<button id="fs" aria-label="ملء الشاشة">⛶ ملء الشاشة</button>
+</nav>
+
+<div id="drill"><div class="box" role="dialog" aria-modal="true"><h3 id="dr-h" style="font-size:22px"></h3><dl id="dr-dl"></dl><div class="acts"><button class="p" id="dr-go">إصدار تكليف للجهة</button><button id="dr-esc">تصعيد للإدارة العليا</button><button id="dr-x">إغلاق</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+/* ---------- i18n (Arabic / English) ---------- */
+const EN={
+"مكتب ضبط التخطيط · مركز التخطيط العمراني والتراخيص":"Planning Control Office · Urban Planning & Licensing Centre",
+"من الخطة":"From Plan","إلى الأثر":"to Impact",
+"تصور لمنصة ذكاء التخطيط ودعم القرار: كيف نعرف مبكرًا أن الخطة تحقق هدفها، ونتدخل قبل التعثر.":"A vision for a Planning Intelligence & Decision Support Platform: knowing early whether the plan is delivering its goals, and acting before projects stall.",
+"م. أكرم الجندي":"Eng. Akram Elgendy","· أخصائي تطوير المواصفات والمقاييس":"· Specialist – Specifications and Standards Development",
+"فهم المكتب":"Understanding the Office","مكتب واحد… بخمس قبعات":"One office… five roles",
+"الهدف: ضمان الالتزام بخطط الإطار العمراني المعتمدة، وتمكين الإدارة العليا من قرارات مبنية على متابعة دقيقة لتقدم التنفيذ واستكماله.":"Purpose: ensure compliance with approved urban framework plans, and enable senior leadership to make decisions based on accurate tracking of implementation progress and completion.",
+"علاقات داخلية":"Internal relations","علاقات خارجية":"External relations",
+"الإدارة العليا · الاستراتيجية والاستشارات · جميع قطاعات المركز وإداراته":"Senior leadership · Strategy & advisory · All centre sectors and departments",
+"مكتب أبوظبي التنفيذي · الجهات المحلية والاتحادية · البلديات · المطورون والمستثمرون · المنظمات الدولية":"Abu Dhabi Executive Office · Local and federal entities · Municipalities · Developers and investors · International organisations",
+"ضمان تحقيق الخطط لأهدافها":"Plans that deliver their goals",
+"متابعة الخطط الاستراتيجية والخمسية":"Tracking strategic and five-year plans","متابعة المشاريع والجهات المنفذة":"Tracking projects and delivery entities","قياس الأداء والانحرافات":"Measuring performance and variances","الحوكمة والمسؤوليات والتصعيد":"Governance, accountability and escalation","دعم قرارات الإدارة العليا":"Supporting leadership decisions",
+"الاختصاصات الـ15 في 7 محاور":"15 mandates in 7 pillars","خمسة عشر اختصاصًا… وقيمة مضافة لكل محور":"Fifteen mandates… and added value for every pillar",
+"القيمة المضافة:":"Added value:",
+"حوكمة الخطط والمشاريع":"Plan & project governance","متابعة تنفيذ الخطة الخمسية":"Five-year plan delivery tracking","قياس الأداء والأثر":"Performance & impact measurement","إدارة الانحرافات والتصعيد":"Variance management & escalation","التكامل بين الجهات":"Cross-entity integration","التقارير ودعم القرار":"Reporting & decision support","التحسين المستمر":"Continuous improvement",
+"تحديد الجهات المالكة للخطط والمشاريع ضمن الخطة الخمسية ووضوح الأدوار والمسؤوليات":"Identifying the owners of plans and projects within the five-year plan, with clear roles and responsibilities",
+"استلام وتوثيق توجيهات وقرارات الجهات العليا عبر مكتب أبوظبي التنفيذي ADEO وتحويلها لمبادرات ومشاريع":"Receiving and documenting leadership directives and decisions via the Abu Dhabi Executive Office (ADEO) and turning them into initiatives and projects",
+"المساهمة في بناء منظومة حوكمة فعالة لمتابعة تنفيذ الخطط العمرانية":"Contributing to an effective governance framework for tracking urban plan delivery",
+"سجل مركزي للمشاريع مرتبط بمصفوفة RACI وسجل قرارات ADEO، فلا يبقى مشروع بلا مالك ولا قرار بلا متابعة.":"A central project register linked to a RACI matrix and an ADEO decision log, so no project is left without an owner and no decision without follow-up.",
+"العمل عن قرب مع الجهات المالكة وعقد اجتماعات دورية لمتابعة التقدم وتقديم الدعم":"Working closely with plan owners through regular progress meetings and support",
+"متابعة تنفيذ الخطط على مستوى الإمارة ومواءمة الخطط التنفيذية للجهات مع الأهداف والسياسات العمرانية":"Tracking plan delivery across the emirate and aligning entities' plans with urban goals and policies",
+"منصة تحدّث فيها كل جهة بياناتها، وتُحسب نسب الإنجاز والانحرافات آليًا قبل الاجتماع لا أثناءه.":"One platform where each entity updates its data, with progress and variances calculated automatically before the meeting, not during it.",
+"قياس التقدم الفعلي للمشاريع ومقارنته بالمستهدفات ومؤشرات الأداء العمرانية والاقتصادية والبيئية":"Measuring actual progress against urban, economic and environmental targets and KPIs",
+"مراجعة مستوى الاستكمال الفعلي للمشاريع وإعداد تقارير دورية بمستويات الإنجاز":"Reviewing actual completion and issuing periodic progress reports",
+"فصل مؤشرات التنفيذ عن مؤشرات الأثر، لأن المشروع قد يكتمل دون أن يتحقق هدفه.":"Separating delivery indicators from impact indicators, because a project can be completed without achieving its purpose.",
+"اتخاذ الإجراءات التصحيحية لمعالجة الانحرافات والتنسيق لإزالة العوائق":"Taking corrective action on variances and coordinating to remove obstacles",
+"التصعيد إلى الإدارة العليا عند وجود تحديات أو تأخير لاتخاذ القرارات التصحيحية":"Escalating challenges or delays to senior leadership for corrective decisions",
+"نظام إنذار مبكر بقواعد واضحة، ومسار تصعيد بمواعيد محددة ومتابعة حتى الإغلاق.":"An early-warning system with clear rules, and an escalation path with set deadlines and follow-up to closure.",
+"تيسير التواصل بين الجهات التنفيذية وأصحاب العلاقة للوصول إلى حلول":"Facilitating communication between delivery entities and stakeholders to reach solutions",
+"التنسيق المستمر مع أصحاب المصلحة لتعزيز التعاون وكفاءة التنفيذ":"Ongoing coordination with stakeholders to strengthen collaboration and delivery efficiency",
+"خبرة مباشرة في مشروع متعدد الجهات (ADM وDRM وAAM) وتكامل الأنظمة وتبادل البيانات.":"Hands-on experience in a multi-entity project (ADM, DRM, AAM), systems integration and data exchange.",
+"جمع وتحليل بيانات أداء المشاريع وضبط مؤشرات الأداء":"Collecting and analysing project performance data and calibrating KPIs",
+"إعداد تقرير أداء استراتيجي شامل للإدارة العليا عن المخاطر والتحديات مع التوصيات":"Preparing a comprehensive strategic performance report for leadership on risks and challenges, with recommendations",
+"تقارير آلية ولوحات تنتقل من المؤشر العام إلى المشروع ثم إلى السبب والقرار المطلوب.":"Automated reports and dashboards that drill from the headline KPI to the project, the root cause and the decision required.",
+"عقد ورش عمل دورية مع الجهات لمراجعة الأداء ومعالجة التحديات":"Regular workshops with entities to review performance and resolve challenges",
+"القيام بالمهام الأخرى التي تسند بتوجيه المسؤول المباشر":"Other duties assigned by the line manager",
+"تحليل التحديات المتكررة عبر الورش وتحويلها لتحسينات دائمة في الإجراءات والمعايير.":"Analysing recurring challenges from workshops and turning them into lasting improvements in procedures and standards.",
+"الفكرة المحورية":"The core idea","اكتمال المشروع ≠ تحقق الأثر":"Project completed ≠ impact achieved",
+"مؤشر التنفيذ: خدمة التراخيص الإلكترونية":"Delivery indicator: e-licensing service","المشروع أُطلق في موعده. تقرير التنفيذ التقليدي يقول: نجاح.":"Launched on time. A traditional delivery report says: success.",
+"مؤشر الأثر: مدة إصدار الترخيص":"Impact indicator: licence issuance time","المستهدف: 5 أيام":"Target: 5 days","المدة الفعلية لإصدار الترخيص":"Actual licence issuance time",
+"تحقق الأثر المستهدف ✓ هنا فقط نعتبر المشروع ناجحًا.":"Target impact achieved ✓ only now is the project a success.",
+"المكتب لا يقيس «هل انتهينا؟» فقط، بل «هل تغيّر شيء على أرض الواقع؟»":"The office asks not only “are we done?” but “has anything changed on the ground?”",
+"منظومة البيانات":"Data ecosystem","مصدر واحد موثوق… من البيانات إلى القرار":"One trusted source… from data to decision",
+"مصادر البيانات":"Data sources","الخطة الخمسية":"Five-year plan","الجهات المالكة":"Owning entities","توجيهات ADEO":"ADEO directives","البلديات":"Municipalities","الأنظمة القائمة":"Existing systems","الخرائط":"Maps",
+"بيانات موحدة وموثوقة":"Unified, trusted data","مالك واضح لكل رقم":"A clear owner for every number","تحقق من الجودة":"Quality checks","تحديث منتظم":"Regular updates",
+"طبقة الذكاء":"Intelligence layer","تحليل الفجوات":"Gap analysis","التنبؤ بالتعثر":"Delay prediction","الإنذار المبكر":"Early warning","قياس الأثر":"Impact measurement",
+"القرار":"Decision","لوحة الإدارة العليا":"Leadership dashboard","تقارير استراتيجية":"Strategic reports","تكليفات ومتابعة":"Assignments & follow-up","تصعيد في الوقت المناسب":"Timely escalation",
+"منصة ذكاء التخطيط":"Planning Intelligence Platform","نموذج استعراضي":"Preview prototype",
+"لوحة القيادة":"Dashboard","محفظة المشاريع":"Project portfolio","مؤشرات الأداء والأثر":"Performance & impact KPIs","متابعة القرارات":"Decision tracking","الخريطة":"Map","المساعد الذكي":"AI assistant","التقارير الآلية":"Automated reports","قريبًا":"Soon",
+"تُفعَّل هذه الوحدة في مرحلة التنفيذ":"This module is enabled in the implementation phase",
+"لوحة القيادة التنفيذية":"Executive dashboard","بيانات توضيحية":"Illustrative data",
+"أين نحن من الخطة الخمسية اليوم؟":"Where do we stand on the five-year plan today?","المشاريع المتعثرة: أين المشكلة ومن المسؤول؟":"Stalled projects: what is the problem and who owns it?","المشاريع التي تحتاج تدخلًا الآن":"Projects that need intervention now",
+"كل المشاريع":"All projects","المتأخرة فقط":"Delayed only","المعرضة للتعثر":"At risk","كل الجهات":"All entities",
+"إنجاز الخطة حتى تاريخه":"Plan progress to date","مشاريع ملتزمة بالجدول":"Projects on schedule","تحقق الأثر المستهدف":"Target impact achieved","مشاريع متعثرة":"Stalled projects","تحليل السبب الجذري":"Root-cause analysis","قرارات نُفذت في موعدها":"Decisions delivered on time","متوسط معالجة التعثر":"Avg. time to resolve delays",
+"المشاريع ذات الأولوية":"Priority projects","المشروع":"Project","الجهة":"Entity","الإنجاز / المخطط":"Actual / Planned","الحالة":"Status",
+"على المسار":"On track","يحتاج متابعة":"Needs follow-up","متعثر":"Stalled","لا توجد مشاريع":"No projects",
+"متوسط الإنجاز حسب الجهة":"Average progress by entity","الإجراءات المصدرة من اللوحة":"Actions issued from the dashboard","لا يوجد بعد":"None yet",
+"الإنجاز":"Progress","مؤشر الأثر":"Impact indicator","الجهة المسؤولة":"Responsible entity","السبب الجذري":"Root cause","الإجراء المقترح":"Proposed action","الموعد المتوقع للحل":"Expected resolution date",
+"إصدار تكليف للجهة":"Assign to entity","تصعيد للإدارة العليا":"Escalate to leadership","إغلاق":"Close",
+"تم إصدار التكليف وتحديد موعد المتابعة":"Assignment issued and follow-up date set","تم التصعيد للإدارة العليا مع ملخص المشكلة":"Escalated to leadership with an issue summary",
+"تطوير الواجهة البحرية – المرحلة 2":"Waterfront development – Phase 2","شبكة الطرق الداخلية – الشامخة":"Internal road network – Al Shamkha","تطوير مركز مدينة العين":"Al Ain city centre development","مرافق مجتمعية – مدينة زايد":"Community facilities – Madinat Zayed","الحدائق والمساحات العامة – الوثبة":"Parks and public spaces – Al Wathba","ممرات المشاة والدراجات – العين":"Walking and cycling paths – Al Ain","مخطط الواجهة الساحلية – الرويس":"Coastal frontage plan – Al Ruwais","توسعة مواقف النقل الجماعي":"Public transport parking expansion","محطات الحافلات الذكية – العين":"Smart bus stops – Al Ain","تطوير الواحات التراثية":"Heritage oases development","البنية التحتية – مدينة غياثي":"Infrastructure – Ghayathi","تحسين المشهد الحضري – الكورنيش":"Urban realm improvement – Corniche",
+"بلدية مدينة أبوظبي":"Abu Dhabi City Municipality","بلدية مدينة العين":"Al Ain City Municipality","بلدية منطقة الظفرة":"Al Dhafra Region Municipality","مركز النقل المتكامل":"Integrated Transport Centre","مدينة أبوظبي":"Abu Dhabi City","مدينة العين":"Al Ain City","منطقة الظفرة":"Al Dhafra Region",
+"أبوظبي":"Abu Dhabi","العين":"Al Ain","الظفرة":"Al Dhafra","—":"—",
+"تأخر اعتماد التصاميم التفصيلية":"Delayed approval of detailed designs","تسريع دورة الاعتماد بلجنة مشتركة أسبوعية":"Speed up approvals through a weekly joint committee","تعارض مع خطوط خدمات قائمة":"Clash with existing utility lines","اجتماع تنسيقي مع مزودي الخدمات وتحديث المسار":"Coordination meeting with utility providers and route update","نقص في الموارد لدى المقاول":"Contractor resource shortfall","إعادة جدولة المراحل ورفع تقرير موارد شهري":"Re-phase the works with a monthly resource report","الأثر أقل من المستهدف رغم التقدم":"Impact below target despite progress","دراسة استخدام فعلي وتحسين الربط بالمحطات":"Usage study and better links to stations","تأخر تحديث البيانات من الجهة":"Delayed data updates from the entity","تفعيل التحديث الأسبوعي عبر المنصة":"Enable weekly updates through the platform","تأخر توريد المعدات":"Equipment supply delay","بديل توريد محلي وجدول تسليم مرحلي":"Local supply alternative with phased delivery","تعدد الجهات المعتمدة للتصاميم":"Multiple design-approval authorities","توحيد نقطة اعتماد واحدة عبر المكتب":"A single approval point through the office",
+"ربط جغرافي + إنذار مبكر":"Geospatial view + early warning","نرى التعثر قبل أن يحدث… وعلى الخريطة":"Seeing delays before they happen… on the map",
+"كل مشروع في موقعه":"Every project in its place","حالة التنفيذ والأثر والجهة المسؤولة لكل نقطة على الخريطة.":"Delivery status, impact and responsible entity for every point on the map.",
+"إشارات الإنذار المبكر":"Early-warning signals","اتساع الفجوة بين الإنجاز الفعلي والمخطط":"Widening gap between actual and planned progress","انقطاع تدفق البيانات من الجهة المالكة":"Data flow from the owning entity stops","ثبات مؤشر الأثر رغم تقدم التنفيذ":"Impact indicator flat despite delivery progress","قرارات وتكليفات متجاوزة لمواعيدها":"Overdue decisions and assignments","مواقع ومشاريع توضيحية":"Illustrative locations and projects",
+"ثورة الذكاء الاصطناعي":"The AI revolution","من رصد ما حدث… إلى توقّع ما سيحدث":"From reporting what happened… to predicting what will",
+"احتمال تأخر كل مشروع قبل وقوعه، لا بعده.":"The likelihood of each project slipping, before it happens, not after.","الخطة مقابل التنفيذ مقابل الأثر، في قراءة واحدة.":"Plan vs delivery vs impact, in one view.","قراءة التقارير والمحاضر":"Reading reports and minutes","استخراج التحديات المتكررة والالتزامات من مئات الصفحات.":"Extracting recurring challenges and commitments from hundreds of pages.","محاكاة السيناريوهات":"Scenario simulation","ماذا لو تأخر اعتماد أو تغيرت أولوية؟ الأثر على الخطة كاملة.":"What if an approval slips or a priority changes? The effect on the whole plan.","جودة البيانات":"Data quality","كشف الأرقام غير المنطقية والبيانات الناقصة تلقائيًا.":"Automatic detection of implausible figures and missing data.","أولويات التدخل":"Intervention priorities","ترتيب المشاريع حسب الخطر والأثر لتوجيه الجهد حيث يلزم.":"Ranking projects by risk and impact to focus effort where it matters.",
+"تعثر متوقع قبل حدوثه بأسابيع":"Delay predicted weeks ahead","اليوم":"Today","الإنجاز الفعلي":"Actual progress","التوقع":"Forecast","المخطط":"Planned","منحنى توضيحي":"Illustrative curve",
+"متابعة القرارات والتوجيهات":"Decision & directive tracking","من توجيه ADEO إلى أثر مُغلق… دون أن يضيع شيء":"From ADEO directive to closed impact… nothing gets lost",
+"▶ محاكاة إصدار تكليف":"▶ Simulate an assignment","سجل الحدث يظهر هنا…":"Event log appears here…",
+"استلام توجيه ADEO":"ADEO directive received","تسجيل وتوثيق":"Logged & documented","إسناد للجهة المالكة":"Assigned to owner","متابعة الموعد":"Deadline tracking","إنذار مبكر":"Early warning","تصعيد للإدارة":"Escalation","إغلاق وقياس الأثر":"Closure & impact",
+"استُلم توجيه بتسريع مشاريع المساحات العامة ذات الأولوية":"Directive received to accelerate priority public-space projects","سُجّل القرار برقم مرجعي وربط بالخطة الخمسية":"Decision logged with a reference number and linked to the five-year plan","أُسند لبلدية مدينة أبوظبي بموعد 30 يومًا (RACI محدد)":"Assigned to Abu Dhabi City Municipality with a 30-day deadline (RACI defined)","تحديث آلي: الإنجاز 40% بعد 15 يومًا":"Automatic update: 40% progress after 15 days","⚠ الفجوة تجاوزت القاعدة: إنذار للمكتب والجهة":"⚠ Gap exceeded the threshold: alert to the office and entity","رُفع ملخص بالسبب والإجراء المقترح للإدارة العليا":"Summary of cause and proposed action sent to leadership","أُغلق التكليف ✓ والأثر يقاس: زيارات المساحات +18%":"Assignment closed ✓ impact measured: public-space visits +18%",
+"المساعد الذكي":"AI assistant","مساعد ذكي يفهم لغة المكتب":"An AI assistant that speaks the office's language",
+"يلخّص تقارير الجهات، ويستخرج التحديات المتكررة، ويقترح أولويات التدخل، مع الإشارة للمصدر. القرار يبقى للإنسان.":"It summarises entity reports, extracts recurring challenges and suggests intervention priorities, always citing the source. Decisions stay with people.",
+"مساعد مكتب ضبط التخطيط: أسئلة الإدارة العليا تُجاب في ثوانٍ، مع الإشارة إلى المصدر.":"Planning Control Office assistant: leadership questions answered in seconds, with sources.",
+"مشهد موشن جرافيك · 15 ثانية":"Motion graphic · 15 seconds","رحلة البيانات: من الجهات إلى القرار إلى المدينة":"The data journey: from entities to decisions to the city",
+"▶ تشغيل":"▶ Play","↻ إعادة":"↻ Replay","■ يعمل":"■ Playing",
+"بيانات متفرقة من عشرات الجهات…":"Scattered data from dozens of entities…","تُوحَّد وتُتحقق في منصة واحدة":"Unified and verified in one platform","تتحول إلى مؤشرات وإنذار مبكر":"Turned into KPIs and early warnings","قرار في الوقت المناسب… وأثر على أرض الواقع":"The right decision at the right time… and real impact on the ground",
+"النقل":"Transport","الإسكان":"Housing","المطورون":"Developers","الأثر":"Impact","الإنذار":"Alert",
+"الرؤية":"The vision","كيف يبدو مكتب ضبط التخطيط بعد التحول؟":"What does the Planning Control Office look like after the transformation?","غرفة قيادة واحدة لكل خطط الإمارة":"One command centre for all the emirate's plans","توأم رقمي للمدينة والمشاريع":"A digital twin of the city and its projects","مجتمعات جديدة على أرض الواقع":"New communities on the ground","لوحة الإدارة العليا في قاعة الاجتماعات":"The leadership dashboard in the boardroom",
+"لماذا أنا؟":"Why me?","ما يحتاجه المكتب… موجود في خبرتي العملية":"What the office needs… is already in my experience",
+"اختصاصًا أفهم كيف أحولها لمؤشرات":"mandates I know how to turn into KPIs","مجالات خبرة متقاطعة مع المكتب":"areas of expertise that match the office","أشهر لأول نتيجة ملموسة":"months to the first tangible result",
+"خارطة الطريق":"Roadmap","سنة تأسيس بأربعة مخرجات… وسنة تطوير":"A foundation year with four deliverables… and a development year",
+"الأشهر 1–3":"Months 1–3","الأشهر 4–6":"Months 4–6","الأشهر 7–9":"Months 7–9","الأشهر 10–12":"Months 10–12","الأشهر 13–24":"Months 13–24",
+"الربع 1":"Q1","الربع 2":"Q2","الربع 3":"Q3","الربع 4":"Q4","السنة 2":"Year 2","المخرج":"Deliverable",
+"التأسيس ونتيجة سريعة":"Foundation and a quick win","دراسة الوضع الراهن والفجوات":"Current-state and gap review","سجل موحد للمشاريع والجهات المالكة":"A unified register of projects and owners","لوحة تنفيذية لخمسة مشاريع ذات أولوية":"Executive dashboard for five priority projects","تقرير الوضع الراهن + لوحة تجريبية تعمل ببيانات حقيقية":"Current-state report + a pilot dashboard on real data",
+"البناء":"Build","كامل مشاريع الخطة الخمسية":"All five-year plan projects","مؤشرات التنفيذ والأثر":"Delivery and impact indicators","متابعة قرارات ADEO":"ADEO decision tracking","منصة متابعة موحدة لمحفظة الخطة الخمسية":"A unified tracking platform for the five-year plan portfolio",
+"الذكاء والإنذار المبكر":"Intelligence and early warning","الإنذار المبكر والربط الجغرافي":"Early warning and geospatial view","المساعد الذكي والتقارير الآلية":"AI assistant and automated reports","نظام إنذار مبكر وتقارير ذكية للإدارة العليا":"An early-warning system and smart reports for leadership",
+"التكامل والتقييم":"Integration and evaluation","التكامل مع الأنظمة القائمة":"Integration with existing systems","قياس الأثر على مستوى الإمارة":"Emirate-wide impact measurement","بناء قدرات فريق المكتب":"Building the office team's capabilities","التقرير الاستراتيجي السنوي وتقييم شامل للسنة الأولى":"Annual strategic report and a full first-year evaluation",
+"التحسين والتطوير":"Improvement and development","التنبؤ بالتعثر ومحاكاة السيناريوهات":"Delay prediction and scenario simulation","التوأم الرقمي للخطط والمشاريع":"A digital twin of plans and projects","توسيع الأتمتة ورفع جودة البيانات":"Wider automation and better data quality","مراجعة الحوكمة والتحسين المستمر":"Governance review and continuous improvement","مكتب يعمل بالتنبؤ لا بردّ الفعل":"An office that anticipates rather than reacts",
+"الجدول الزمني":"Timeline","24 شهرًا… ومخرج واضح كل ثلاثة أشهر":"24 months… with a clear deliverable every quarter","السنة الأولى":"Year 1","السنة الثانية":"Year 2",
+"Quick Win: لوحة لخمسة مشاريع ذات أولوية":"Quick Win: dashboard for five priority projects","السجل الموحد والحوكمة (RACI)":"Unified register and governance (RACI)","محفظة الخطة الخمسية ومؤشرات التنفيذ والأثر":"Five-year plan portfolio, delivery and impact KPIs","متابعة قرارات وتوجيهات ADEO":"ADEO decision and directive tracking","تحليل الفجوات والمساعد الذكي":"Gap analysis and AI assistant","التقرير الاستراتيجي وتقييم السنة":"Strategic report and year evaluation","توسيع الأتمتة والتحسين المستمر":"Wider automation and continuous improvement","المخرجات":"Deliverables",
+"السنة الأولى: التأسيس":"Year 1: foundation","السنة الثانية: التحسين والتطوير":"Year 2: improvement and development","◆ مخرج ربع سنوي":"◆ Quarterly deliverable",
+"متابعة المشاريع الاستراتيجية":"Strategic project tracking","إدارة ومتابعة مشروع ATS متعدد الجهات":"Managing and tracking the multi-entity ATS project","التنسيق بين الجهات":"Cross-entity coordination","التعامل اليومي مع ADM وDRM وAAM":"Daily work with ADM, DRM and AAM","الحوكمة":"Governance","تطوير الإجراءات والسياسات ومصفوفات المسؤوليات":"Developing procedures, policies and responsibility matrices","التكامل الرقمي":"Digital integration","ATS وCPRS وتكاملات الأنظمة وتبادل البيانات":"ATS, CPRS, systems integration and data exchange","تحليل البيانات":"Data analysis","بناء مؤشرات الأداء والتقارير":"Building KPIs and reports","تطوير المنصات":"Platform development","منصات حوكمة رقمية ولوحات مؤشرات تعمل فعليًا":"Live digital governance platforms and dashboards","الأتمتة":"Automation","أتمتة مسارات العمل والتقارير الدورية":"Automating workflows and periodic reports","الذكاء الاصطناعي":"Artificial intelligence","تطبيقات عملية وتدريب وبحث علمي":"Practical applications, training and research","المواصفات والمقاييس":"Specifications & standards","تطوير المواصفات والمعايير الفنية ومقاييس الأداء":"Developing technical specifications, standards and performance measures","المستقبل":"The future","دكتوراه (جامعة إشبيلية) في التوأم الرقمي والنماذج البديلة والتعلم المعزز":"PhD (University of Seville) in digital twins, surrogate models and reinforcement learning",
+"خطة أول 90 يومًا":"First 90 days","من التصور إلى نموذج يعمل على 5 مشاريع حقيقية":"From vision to a working pilot on 5 real projects",
+"نفهم قبل أن نبني":"Understand before building","دراسة الوضع الحالي: الأنظمة، الإجراءات، مصادر البيانات، والجهات المالكة.":"Current-state review: systems, procedures, data sources and owning entities.","المخرج: تقرير الوضع الراهن وتحليل الفجوات":"Output: current-state report and gap analysis",
+"نموذج تجريبي":"Pilot","قاعدة بيانات ولوحة مؤشرات لخمسة مشاريع ذات أولوية، مع مؤشرات تنفيذ وأثر.":"A database and dashboard for five priority projects, with delivery and impact indicators.","المخرج: لوحة تجريبية تعمل ببيانات حقيقية":"Output: a pilot dashboard running on real data",
+"نختبر ونقيس":"Test and measure","الإنذار المبكر، أتمتة التقارير، متابعة القرارات، وقياس الوقت والجهد الموفّر.":"Early warning, automated reporting, decision tracking, and measuring time and effort saved.","المخرج: تقييم التجربة وخارطة طريق للتوسع":"Output: pilot evaluation and a scale-up roadmap",
+"المدد مرتبطة بإتاحة البيانات والموافقات اللازمة.":"Timelines depend on data availability and the required approvals.",
+"خطة واضحة. بيانات موثوقة.":"A clear plan. Trusted data.","أثر يمكن قياسه.":"Measurable impact.",
+"جاهز أن أبدأ من الأسبوع الأول بفهم احتياجاتكم، وأن أقدّم أول نتيجة ملموسة خلال ثلاثة أشهر.":"Ready to start in week one by understanding your needs, and to deliver the first tangible result within three months.",
+"السابق":"Previous","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
+};
+const RX=[
+[/^(\d+)% مقابل (\d+)% مخطط$/,'$1% vs $2% planned'],[/^المخطط (\d+)%$/,'Planned $1%'],[/^المستهدف (\d+)%$/,'Target $1%'],[/^المستهدف (\d+) أيام$/,'Target $1 days'],
+[/^(\d+) (يوم|أيام)$/,'$1 days'],[/^([\d.]+) \/ 15 ث$/,'$1 / 15 s'],[/^يوم (\d+)$/,'Day $1'],[/^الاختصاصات: (.+)$/,m=>'Mandates: '+m[1].replace(/،/g,',')],
+[/^المشروع مكتمل تنفيذيًا، لكن الأثر متأخر بـ (\d+) يوم عن المستهدف: يحتاج تدخلًا.$/,'Delivery is complete, but impact is $1 day(s) behind target: intervention needed.'],
+[/^(\d+)% من (\d+)%$/,'$1% of $2%'],[/^السبب: (.+)$/,m=>'Cause: '+tr(m[1])],[/^• (.+)$/,m=>'• '+tr(m[1])],
+[/^(تكليف|تصعيد): (.+) ← (.+)$/,m=>(m[1]==='تكليف'?'Assignment':'Escalation')+': '+tr(m[2])+' → '+(m[3]==='الإدارة العليا'?'Senior leadership':tr(m[3]))]
+];
+const AR=/[\u0600-\u06FF]/;
+function tr(t){const k=t.trim();if(!AR.test(k))return t;if(EN[k]!=null)return t.replace(k,EN[k]);
+ for(const [r,o] of RX){const m=k.match(r);if(m)return t.replace(k,typeof o==='function'?o(m):k.replace(r,o))}
+ if(k.includes(' · '))return t.replace(k,k.split(' · ').map(x=>tr(x)).join(' · '));return t}
+let LANG='ar';try{LANG=localStorage.getItem('deckLang')||'ar'}catch(e){}
+const ORIG=new WeakMap();
+const L=(ar,en)=>LANG==='en'?en:ar;
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('script,style,.msg')?1:2});let n;while(n=w.nextNode())doNode(n)}
+function doNode(n){if(LANG==='en'){if(!AR.test(n.nodeValue))return;const o=n.nodeValue,t=tr(o);if(t!==o){ORIG.set(n,o);n.nodeValue=t}}else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}}
+const MO=new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')doNode(m.target);else m.addedNodes.forEach(x=>x.nodeType===3?doNode(x):x.nodeType===1&&walk(x))}});
+MO.observe(document.body,{subtree:true,childList:true,characterData:true});
+function setLang(l){LANG=l;try{localStorage.setItem('deckLang',l)}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+ $('#lang').textContent=l==='en'?'عربي':'EN';$('#prev').textContent=l==='en'?'←':'→';$('#next').textContent=l==='en'?'→':'←';
+ walk(document.body);$$('[aria-label]').forEach(e=>{if(!e.dataset.ar)e.dataset.ar=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='en'?tr(e.dataset.ar):e.dataset.ar)});
+ const chat=$('#chat');if(chat)chat.innerHTML=`<div class="msg b">${L('مساعد مكتب ضبط التخطيط: أسئلة الإدارة العليا تُجاب في ثوانٍ، مع الإشارة إلى المصدر.','Planning Control Office assistant: leadership questions answered in seconds, with sources.')}</div>`;
+ window.dispatchEvent(new Event('langchange'))}
+
+const C={ok:'#3ccf91',warn:'#f2b441',bad:'#ff5a4f'};
+
+/* ---------- deck navigation ---------- */
+const S=$$('.s');let cur=0;
+const dots=$('#dots');dots.innerHTML=S.map((_,i)=>`<b data-i="${i}"></b>`).join('');
+const hooks={};
+function go(n){
+  n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&S[n].classList.contains('on'))return;
+  S[cur].classList.remove('on');S[cur].classList.add('out');
+  const old=S[cur];setTimeout(()=>old.classList.remove('out'),700);
+  cur=n;S[n].classList.add('on');
+  $('#num').textContent=`${n+1} / ${S.length}`;
+  $('#prog i').style.width=((n+1)/S.length*100)+'%';
+  $$('#dots b').forEach((d,i)=>d.classList.toggle('on',i===n));
+  try{history.replaceState(null,'','#s'+(n+1))}catch(e){}
+  hooks[S[n].id]&&hooks[S[n].id]();
+}
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+dots.onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+addEventListener('keydown',e=>{
+  if(/INPUT|SELECT/.test(e.target.tagName))return;
+  const nx=LANG==='en'?'ArrowRight':'ArrowLeft',pv=LANG==='en'?'ArrowLeft':'ArrowRight';
+  if([nx,'PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if([pv,'PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Escape')$('#drill').classList.remove('on');
+});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=(e.changedTouches[0].clientX-tx)*(LANG==='en'?-1:1);if(Math.abs(d)>70)go(cur+(d>0?1:-1));tx=null});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* ---------- 1 city ---------- */
+{
+const svg=$('#city');let h=`<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15596a"/><stop offset="1" stop-color="#082d36"/></linearGradient></defs>`;
+let x=0,d=0,tops=[];
+while(x<1200){const w=34+Math.random()*50,ht=60+Math.random()*(x>480&&x<760?260:170);
+  h+=`<rect class="b" style="--d:${d}" x="${x}" y="${400-ht}" width="${w}" height="${ht}"/>`;
+  for(let k=0;k<4;k++){h+=`<rect class="w" style="--d:${d+k}" x="${x+6+Math.random()*(w-14)}" y="${400-ht+10+Math.random()*(ht-24)}" width="5" height="7"/>`}
+  if(d%3===0)tops.push([x+w/2,400-ht]);x+=w+4;d++}
+h+=`<path class="net" d="M${tops.map(p=>p.join(' ')).join(' L')}"/>`+tops.map(p=>`<circle class="pt" cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('');
+svg.innerHTML=h;
+}
+
+/* ---------- 2 orbit ---------- */
+{
+const roles=[['Strategic Planning','متابعة الخطط الاستراتيجية والخمسية'],['PMO','متابعة المشاريع والجهات المنفذة'],['Performance','قياس الأداء والانحرافات'],['Governance','الحوكمة والمسؤوliات والتصعيد'.replace('liات','ليات')],['Decision Support','دعم قرارات الإدارة العليا']];
+const o=$('#orbit');roles.forEach((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;const el=document.createElement('div');el.className='node';
+  el.style.left=(50+38*Math.cos(a)-15)+'%';el.style.top=(50+38*Math.sin(a))+'%';el.style.transform='translateY(-50%)';
+  el.innerHTML=`<b>${r[0]}</b>${r[1]}`;o.appendChild(el)});
+}
+
+/* ---------- 3 axes ---------- */
+{
+const AX=[
+ ['حوكمة الخطط والمشاريع',[1,2,4],['تحديد الجهات المالكة للخطط والمشاريع ضمن الخطة الخمسية ووضوح الأدوار والمسؤوليات','استلام وتوثيق توجيهات وقرارات الجهات العليا عبر مكتب أبوظبي التنفيذي ADEO وتحويلها لمبادرات ومشاريع','المساهمة في بناء منظومة حوكمة فعالة لمتابعة تنفيذ الخطط العمرانية'],'سجل مركزي للمشاريع مرتبط بمصفوفة RACI وسجل قرارات ADEO، فلا يبقى مشروع بلا مالك ولا قرار بلا متابعة.'],
+ ['متابعة تنفيذ الخطة الخمسية',[3,7],['العمل عن قرب مع الجهات المالكة وعقد اجتماعات دورية لمتابعة التقدم وتقديم الدعم','متابعة تنفيذ الخطط على مستوى الإمارة ومواءمة الخطط التنفيذية للجهات مع الأهداف والسياسات العمرانية'],'منصة تحدّث فيها كل جهة بياناتها، وتُحسب نسب الإنجاز والانحرافات آليًا قبل الاجتماع لا أثناءه.'],
+ ['قياس الأداء والأثر',[8,11],['قياس التقدم الفعلي للمشاريع ومقارنته بالمستهدفات ومؤشرات الأداء العمرانية والاقتصادية والبيئية','مراجعة مستوى الاستكمال الفعلي للمشاريع وإعداد تقارير دورية بمستويات الإنجاز'],'فصل مؤشرات التنفيذ عن مؤشرات الأثر، لأن المشروع قد يكتمل دون أن يتحقق هدفه.'],
+ ['إدارة الانحرافات والتصعيد',[9,10],['اتخاذ الإجراءات التصحيحية لمعالجة الانحرافات والتنسيق لإزالة العوائق','التصعيد إلى الإدارة العليا عند وجود تحديات أو تأخير لاتخاذ القرارات التصحيحية'],'نظام إنذار مبكر بقواعد واضحة، ومسار تصعيد بمواعيد محددة ومتابعة حتى الإغلاق.'],
+ ['التكامل بين الجهات',[6,14],['تيسير التواصل بين الجهات التنفيذية وأصحاب العلاقة للوصول إلى حلول','التنسيق المستمر مع أصحاب المصلحة لتعزيز التعاون وكفاءة التنفيذ'],'خبرة مباشرة في مشروع متعدد الجهات (ADM وDRM وAAM) وتكامل الأنظمة وتبادل البيانات.'],
+ ['التقارير ودعم القرار',[12,13],['جمع وتحليل بيانات أداء المشاريع وضبط مؤشرات الأداء','إعداد تقرير أداء استراتيجي شامل للإدارة العليا عن المخاطر والتحديات مع التوصيات'],'تقارير آلية ولوحات تنتقل من المؤشر العام إلى المشروع ثم إلى السبب والقرار المطلوب.'],
+ ['التحسين المستمر',[5,15],['عقد ورش عمل دورية مع الجهات لمراجعة الأداء ومعالجة التحديات','القيام بالمهام الأخرى التي تسند بتوجيه المسؤول المباشر'],'تحليل التحديات المتكررة عبر الورش وتحويلها لتحسينات دائمة في الإجراءات والمعايير.']];
+const ax=$('#ax');ax.innerHTML=AX.map((a,i)=>`<button data-i="${i}"><b>${i+1}</b>${a[0]}<br><small class="sub">الاختصاصات: ${a[1].join('، ')}</small></button>`).join('');
+const show=i=>{$$('#ax button').forEach((b,k)=>b.classList.toggle('on',k===i));const a=AX[i];
+ $('#tasks').innerHTML=`<h3>${a[0]}</h3><ul>${a[2].map((t,k)=>`<li style="animation-delay:${k*90}ms">${t}</li>`).join('')}</ul><div class="add"><b style="color:var(--acc)">القيمة المضافة:</b> ${a[3]}</div>`};
+ax.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(0);
+}
+
+/* ---------- 4 impact ---------- */
+{
+const sl=$('#imp-slider');
+const upd=()=>{const v=+sl.value;const pct=Math.max(4,Math.min(100,(12-v)/(12-5)*100));
+ $('#g-arc').style.strokeDashoffset=100-pct;$('#g-arc').style.stroke=v<=5?C.ok:v<=7?C.warn:C.bad;
+ $('#g-t').textContent=v+' أيام';
+ $('#imp-msg').textContent=v<=5?'تحقق الأثر المستهدف ✓ هنا فقط نعتبر المشروع ناجحًا.':`المشروع مكتمل تنفيذيًا، لكن الأثر متأخر بـ ${v-5} يوم عن المستهدف: يحتاج تدخلًا.`};
+sl.oninput=upd;
+hooks.s4=()=>{const b=$('#out-b');b.style.width='0';setTimeout(()=>b.style.width='100%',300);
+ let n=0;const t=setInterval(()=>{n+=4;$('#out-n').textContent=Math.min(n,100)+'%';if(n>=100)clearInterval(t)},40);
+ $('#g-arc').style.strokeDashoffset=100;setTimeout(upd,600)};
+}
+
+/* ---------- 6 dashboard ---------- */
+const P=[
+ ['تطوير الواجهة البحرية – المرحلة 2','بلدية مدينة أبوظبي','أبوظبي',78,85,92,'تأخر اعتماد التصاميم التفصيلية','تسريع دورة الاعتماد بلجنة مشتركة أسبوعية','2027-02-15',[300,150]],
+ ['شبكة الطرق الداخلية – الشامخة','بلدية مدينة أبوظبي','أبوظبي',64,80,70,'تعارض مع خطوط خدمات قائمة','اجتماع تنسيقي مع مزودي الخدمات وتحديث المسار','2027-01-30',[345,175]],
+ ['تطوير مركز مدينة العين','بلدية مدينة العين','العين',88,86,90,'—','—','—',[480,240]],
+ ['مرافق مجتمعية – مدينة زايد','بلدية منطقة الظفرة','الظفرة',41,60,55,'نقص في الموارد لدى المقاول','إعادة جدولة المراحل ورفع تقرير موارد شهري','2027-03-10',[200,250]],
+ ['الحدائق والمساحات العامة – الوثبة','بلدية مدينة أبوظبي','أبوظبي',95,92,96,'—','—','—',[370,200]],
+ ['ممرات المشاة والدراجات – العين','بلدية مدينة العين','العين',70,72,62,'الأثر أقل من المستهدف رغم التقدم','دراسة استخدام فعلي وتحسين الربط بالمحطات','2027-02-28',[505,265]],
+ ['مخطط الواجهة الساحلية – الرويس','بلدية منطقة الظفرة','الظفرة',58,62,64,'تأخر تحديث البيانات من الجهة','تفعيل التحديث الأسبوعي عبر المنصة','2027-01-20',[120,195]],
+ ['توسعة مواقف النقل الجماعي','مركز النقل المتكامل','أبوظبي',82,84,88,'—','—','—',[325,160]],
+ ['محطات الحافلات الذكية – العين','مركز النقل المتكامل','العين',52,70,50,'تأخر توريد المعدات','بديل توريد محلي وجدول تسليم مرحلي','2027-02-05',[470,225]],
+ ['تطوير الواحات التراثية','بلدية مدينة العين','العين',90,88,93,'—','—','—',[495,250]],
+ ['البنية التحتية – مدينة غياثي','بلدية منطقة الظفرة','الظفرة',73,75,78,'—','—','—',[160,230]],
+ ['تحسين المشهد الحضري – الكورنيش','بلدية مدينة أبوظبي','أبوظبي',67,82,60,'تعدد الجهات المعتمدة للتصاميم','توحيد نقطة اعتماد واحدة عبر المكتب','2027-02-20',[310,145]]
+].map((r,i)=>({id:i,name:r[0],own:r[1],reg:r[2],act:r[3],plan:r[4],imp:r[5],cause:r[6],action:r[7],due:r[8],xy:r[9]}));
+const stat=p=>p.plan-p.act>10?'bad':p.plan-p.act>3||p.imp<65?'warn':'ok';
+const SL={ok:'على المسار',warn:'يحتاج متابعة',bad:'متعثر'};
+let F='all',OWN='',LOG=[];
+const sel=$('#f-own');sel.innerHTML+= [...new Set(P.map(p=>p.own))].map(o=>`<option>${o}</option>`).join('');
+const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):0;
+function list(){return P.filter(p=>(!OWN||p.own===OWN)&&(F==='all'||(F==='late'&&stat(p)==='bad')||(F==='risk'&&stat(p)!=='ok')))}
+function count(el,to,suf){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function render(){
+ const L=list();const onT=L.filter(p=>p.plan-p.act<=3).length;
+ const K=[
+  ['إنجاز الخطة حتى تاريخه',avg(L.map(p=>p.act)),'%',`المخطط ${avg(L.map(p=>p.plan))}%`,avg(L.map(p=>p.act))>=avg(L.map(p=>p.plan))-3?'ok':'warn'],
+  ['مشاريع ملتزمة بالجدول',L.length?Math.round(onT/L.length*100):0,'%','المستهدف 95%',(onT/(L.length||1))>=.9?'ok':'bad'],
+  ['تحقق الأثر المستهدف',avg(L.map(p=>p.imp)),'%','المستهدف 85%',avg(L.map(p=>p.imp))>=85?'ok':avg(L.map(p=>p.imp))>=70?'warn':'bad'],
+  ['مشاريع متعثرة',L.filter(p=>stat(p)==='bad').length,'','تحليل السبب الجذري',L.some(p=>stat(p)==='bad')?'bad':'ok'],
+  ['قرارات نُفذت في موعدها',96,'%','المستهدف 95%','ok'],
+  ['متوسط معالجة التعثر',12,' يوم','المستهدف 7 أيام','bad']];
+ const box=$('#kpis');if(!box.children.length)box.innerHTML=K.map((k,i)=>`<div class="kpi" data-k="${i}"><div class="v">0</div><div class="t"></div><div class="g"></div></div>`).join('');
+ K.forEach((k,i)=>{const el=box.children[i];el.style.setProperty('--c',C[k[4]]);el.querySelector('.t').textContent=k[0];el.querySelector('.g').textContent=k[3];
+  el.classList.toggle('click',k[4]==='bad');count(el.querySelector('.v'),k[1],k[2])});
+ $('#ptb').innerHTML=L.map(p=>{const s=stat(p);return `<tr class="r" data-id="${p.id}"><td>${p.name}</td><td class="sub">${p.own}</td><td><span class="mini"><i style="width:${p.act}%;background:${C[s]}"></i><u style="inset-inline-start:${p.plan}%"></u></span> ${p.act}% / ${p.plan}%</td><td><span class="st" style="--c:${C[s]}"></span> ${SL[s]}</td></tr>`}).join('')||'<tr><td colspan="4" class="sub">لا توجد مشاريع</td></tr>';
+ const owns=[...new Set(P.map(p=>p.own))];
+ $('#obars').innerHTML=owns.map(o=>{const v=avg(L.filter(p=>p.own===o).map(p=>p.act));return `<div><span>${o.replace('بلدية ','')}</span><span style="background:var(--line);border-radius:6px"><i style="width:${v}%"></i></span><b>${v||'—'}</b></div>`}).join('');
+ $('#d-title').textContent=F==='late'?'المشاريع المتعثرة: أين المشكلة ومن المسؤول؟':F==='risk'?'المشاريع التي تحتاج تدخلًا الآن':'أين نحن من الخطة الخمسية اليوم؟';
+}
+$$('.flt button').forEach(b=>b.onclick=()=>{F=b.dataset.f;$$('.flt button').forEach(x=>x.classList.toggle('on',x===b));render()});
+sel.onchange=()=>{OWN=sel.value;render()};
+let D=null;
+function drill(p){D=p;const s=stat(p);$('#dr-h').textContent=p.name;
+ $('#dr-dl').innerHTML=[['الحالة',`<span class="st" style="--c:${C[s]}"></span> ${SL[s]}`],['الإنجاز',`${p.act}% مقابل ${p.plan}% مخطط`],['مؤشر الأثر',p.imp+'%'],['الجهة المسؤولة',p.own],['السبب الجذري',p.cause],['الإجراء المقترح',p.action],['الموعد المتوقع للحل',p.due]].map(r=>`<dt>${r[0]}</dt><dd style="margin:0">${r[1]}</dd>`).join('');
+ $('#drill').classList.add('on')}
+$('#ptb').onclick=e=>{const r=e.target.closest('tr.r');if(r)drill(P[+r.dataset.id])};
+$('#kpis').onclick=e=>{const k=e.target.closest('.kpi.click');if(!k)return;const w=list().filter(p=>stat(p)==='bad').sort((a,b)=>(b.plan-b.act)-(a.plan-a.act))[0];if(w)drill(w);else{F='late';render()}};
+$('#dr-x').onclick=()=>$('#drill').classList.remove('on');
+$('#drill').onclick=e=>{if(e.target.id==='drill')$('#drill').classList.remove('on')};
+const act=(k)=>{if(!D)return;LOG.unshift(`${k==='go'?'تكليف':'تصعيد'}: ${D.name} ← ${k==='go'?D.own:'الإدارة العليا'}`);
+ $('#log').innerHTML=LOG.slice(0,5).map(l=>`<div>• ${l}</div>`).join('');$('#drill').classList.remove('on');toast(k==='go'?'تم إصدار التكليف وتحديد موعد المتابعة':'تم التصعيد للإدارة العليا مع ملخص المشكلة')};
+$('#dr-go').onclick=()=>act('go');$('#dr-esc').onclick=()=>act('esc');
+hooks.s6=render;
+{const M=['لوحة القيادة','محفظة المشاريع','مؤشرات الأداء والأثر','الإنذار المبكر','متابعة القرارات','الخريطة','المساعد الذكي','التقارير الآلية'];
+$('#mods').innerHTML=M.map((m,i)=>`<button class="${i?'':'on'}" data-i="${i}">${m}${i?'<i>قريبًا</i>':''}</button>`).join('');
+$('#mods').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i)toast('تُفعَّل هذه الوحدة في مرحلة التنفيذ')};}
+
+/* ---------- 7 map ---------- */
+{
+const m=$('#map');
+let h=`<path class="land" d="M40 160 Q60 120 120 130 L230 150 L260 200 L250 300 L200 330 L60 320 Q30 260 40 160Z"/>
+<path class="land" d="M230 150 Q280 120 330 130 L380 150 L420 190 L400 250 L330 270 L260 260 L260 200Z"/>
+<path class="land" d="M420 190 L470 170 L540 200 L560 270 L520 320 L440 320 L400 250Z"/>
+<path d="M30 150 Q150 110 240 140 Q300 110 380 140" fill="none" stroke="rgba(120,200,220,.35)" stroke-width="2"/>
+<text x="110" y="290">الظفرة</text><text x="300" y="235">أبوظبي</text><text x="470" y="300">العين</text>`;
+P.forEach(p=>{const s=stat(p);h+=`<g class="pin" data-id="${p.id}" style="cursor:pointer">${s!=='ok'?`<circle class="h" cx="${p.xy[0]}" cy="${p.xy[1]}" r="6" fill="${C[s]}"/>`:''}<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="7" fill="${C[s]}" stroke="#072730" stroke-width="2"/></g>`});
+m.innerHTML=h;
+const info=e=>{const g=e.target.closest('.pin');if(!g)return;const p=P[+g.dataset.id],s=stat(p);
+ $('#pinfo').innerHTML=`<b>${p.name}</b><br><span class="st" style="--c:${C[s]}"></span> ${SL[s]} · ${p.act}% من ${p.plan}% · ${p.own}${s!=='ok'?`<br><span class="sub">السبب: ${p.cause}</span>`:''}`};
+m.addEventListener('mouseover',info);m.addEventListener('click',info);
+}
+
+/* ---------- 8 decision simulation ---------- */
+{
+const ST=['استلام توجيه ADEO','تسجيل وتوثيق','إسناد للجهة المالكة','متابعة الموعد','إنذار مبكر','تصعيد للإدارة','إغلاق وقياس الأثر'];
+const LG=['استُلم توجيه بتسريع مشاريع المساحات العامة ذات الأولوية','سُجّل القرار برقم مرجعي وربط بالخطة الخمسية','أُسند لبلدية مدينة أبوظبي بموعد 30 يومًا (RACI محدد)','تحديث آلي: الإنجاز 40% بعد 15 يومًا','⚠ الفجوة تجاوزت القاعدة: إنذار للمكتب والجهة','رُفع ملخص بالسبب والإجراء المقترح للإدارة العليا','أُغلق التكليف ✓ والأثر يقاس: زيارات المساحات +18%'];
+const box=$('#steps');const reset=()=>{box.innerHTML=ST.map((s,i)=>`<div class="stp"><b>${i+1}</b>${s}</div>`).join('');$('#dlog').innerHTML='<span class="sub">سجل الحدث يظهر هنا…</span>'};reset();
+let T=[];$('#run').onclick=()=>{T.forEach(clearTimeout);reset();$('#dlog').innerHTML='';const el=[...box.children];
+ ST.forEach((_,i)=>T.push(setTimeout(()=>{el.forEach((x,k)=>{x.classList.toggle('done',k<i);x.classList.toggle('cur',k===i)});
+  if(i===4)el[i].classList.add('alarm');
+  const d=document.createElement('div');d.innerHTML=`<time>يوم ${[0,0,1,15,18,19,32][i]}</time>${LG[i]}`;$('#dlog').appendChild(d);
+  if(i===ST.length-1)setTimeout(()=>el[i].classList.replace('cur','done'),900)},i*1300)))};
+hooks.s8=()=>{T.forEach(clearTimeout);reset()};
+}
+
+/* ---------- 9 AI ---------- */
+{
+const QA=[['ما أكثر المشاريع المعرضة للتعثر هذا الربع ولماذا؟','بناءً على بيانات المنصة (توضيحية):\n1) مرافق مجتمعية – مدينة زايد: فجوة 19% بسبب نقص موارد المقاول.\n2) محطات الحافلات الذكية – العين: فجوة 18% بسبب تأخر التوريد.\n3) تحسين المشهد الحضري: فجوة 15% بسبب تعدد جهات الاعتماد.\nالتوصية: تكليف عاجل للمشروعين الأولين، وتوحيد نقطة الاعتماد للثالث.'],
+ ['ما التحديات المتكررة في محاضر الاجتماعات الأخيرة؟','أكثر 3 تحديات تكرارًا في المحاضر:\n• تأخر الاعتمادات بين الجهات (7 مرات)\n• تعارض مع خطوط الخدمات (4 مرات)\n• تأخر تحديث البيانات (4 مرات)\nمقترح: ورشة عمل لتوحيد مسار الاعتماد.'],
+ ['جهّز ملخصًا للإدارة العليا في 3 أسطر','• الإنجاز العام 72% مقابل 77% مخطط: انحراف محدود.\n• 4 مشاريع متعثرة تتركز في الاعتمادات والموارد.\n• القرار المطلوب: اعتماد لجنة اعتماد موحدة خلال أسبوعين.']];
+const QE=[['Which projects are most at risk of stalling this quarter, and why?','Based on platform data (illustrative):\n1) Community facilities – Madinat Zayed: 19% gap due to contractor resource shortfall.\n2) Smart bus stops – Al Ain: 18% gap due to supply delays.\n3) Urban realm improvement – Corniche: 15% gap due to multiple approval authorities.\nRecommendation: urgent assignment for the first two, and a single approval point for the third.'],['What challenges keep recurring in recent meeting minutes?','The 3 most frequent challenges in the minutes:\n• Approval delays between entities (7 times)\n• Clashes with utility lines (4 times)\n• Late data updates (4 times)\nSuggestion: a workshop to unify the approval path.'],['Prepare a 3-line summary for senior leadership','• Overall progress 72% vs 77% planned: limited variance.\n• 4 stalled projects, concentrated in approvals and resources.\n• Decision needed: approve a unified approvals committee within two weeks.']];
+const QX=()=>LANG==='en'?QE:QA;const drawQ=()=>$('#qs').innerHTML=QX().map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');addEventListener('langchange',drawQ);
+$('#qs').innerHTML=QA.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('');
+let busy=0;$('#qs').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;busy=1;const q=QX()[+b.dataset.i],ch=$('#chat');
+ ch.insertAdjacentHTML('beforeend',`<div class="msg u">${q[0]}</div>`);
+ setTimeout(()=>{const m=document.createElement('div');m.className='msg b typing';ch.appendChild(m);let i=0;
+  const t=setInterval(()=>{m.textContent=q[1].slice(0,i+=3);ch.scrollTop=ch.scrollHeight;if(i>=q[1].length){clearInterval(t);m.classList.remove('typing');busy=0}},18)},500)};
+}
+
+/* ---------- 10 motion graphic ---------- */
+{
+const cv=$('#mg'),cx=cv.getContext('2d');let W=0,H=0,t0=0,run=0,raf=0,DPR=Math.min(2,devicePixelRatio||1);
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw(run?(performance.now()-t0)/1000:0)};
+new ResizeObserver(size).observe(cv);
+const CAP=[[0,'بيانات متفرقة من عشرات الجهات…'],[3,'تُوحَّد وتُتحقق في منصة واحدة'],[7,'تتحول إلى مؤشرات وإنذار مبكر'],[11,'قرار في الوقت المناسب… وأثر على أرض الواقع']];
+const bl=[...Array(26)].map((_,i)=>({x:i/26,w:.028+Math.random()*.02,h:.08+Math.random()*.22}));
+const parts=[...Array(90)].map(()=>({s:Math.floor(Math.random()*5),d:Math.random()*2.5,v:.6+Math.random()*.6}));
+const ease=k=>k<0?0:k>1?1:1-(1-k)**3;
+function draw(t){
+ cx.clearRect(0,0,W,H);const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04161c');g.addColorStop(1,'#0a3541');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const src=[...Array(5)].map((_,i)=>[W*(.12+i*.19),H*.14]);const hub=[W*.5,H*.42];const lit=ease((t-11)/3);
+ // city
+ bl.forEach((b,i)=>{const bh=b.h*H*ease((t-.2-i*.03)/1.2);const x=b.x*W,y=H-bh;cx.fillStyle=lit>0?`rgba(${20+lit*40},${90+lit*90},${100+lit*40},1)`:'#0f4654';cx.fillRect(x,y,b.w*W,bh);
+  if(lit>0&&i%2===0){cx.fillStyle=`rgba(255,217,138,${lit*.9})`;for(let k=0;k<3;k++)cx.fillRect(x+4+k*6,y+8+k*10,3,4)}});
+ // sources
+ const lbl=['البلديات','النقل','الإسكان','المطورون','ADEO'];
+ src.forEach((s,i)=>{const a=ease((t-.3-i*.15)/.8);cx.globalAlpha=a;cx.fillStyle='#d9bf8a';cx.beginPath();cx.arc(s[0],s[1],10,0,7);cx.fill();cx.fillStyle='#f3eee4';cx.font='600 13px IBM Plex Sans Arabic,Tahoma';cx.textAlign='center';cx.fillText(tr(lbl[i]),s[0],s[1]+28);cx.globalAlpha=1});
+ // particles to hub
+ if(t>1.5&&t<11)parts.forEach(p=>{const k=((t-1.5-p.d)*p.v)%1.4;if(k<0||k>1)return;const s=src[p.s];const x=s[0]+(hub[0]-s[0])*k,y=s[1]+(hub[1]-s[1])*k+Math.sin(k*3.14)*-30;
+  cx.fillStyle=t<3?'#a9c2c4':'#ff6a4d';cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill()});
+ // hub
+ const ha=ease((t-3)/1);if(ha>0){cx.save();cx.translate(hub[0],hub[1]);cx.rotate(t*.4);cx.strokeStyle=`rgba(217,191,138,${ha})`;cx.lineWidth=3;cx.beginPath();
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;cx.lineTo(Math.cos(a)*44*ha,Math.sin(a)*44*ha)}cx.closePath();cx.stroke();cx.restore();
+  cx.fillStyle=`rgba(255,106,77,${ha})`;cx.beginPath();cx.arc(hub[0],hub[1],16*ha+Math.sin(t*5)*2,0,7);cx.fill()}
+ // gauges
+ const ga=ease((t-7)/1.2);if(ga>0)[['الإنجاز',.87,'#3ccf91'],['الأثر',.86,'#3ccf91'],['الإنذار',.3,'#ff5a4f']].forEach((q,i)=>{const x=W*(.25+i*.25),y=H*.62;
+  cx.strokeStyle='rgba(243,238,228,.15)';cx.lineWidth=8;cx.beginPath();cx.arc(x,y,30,Math.PI,2*Math.PI);cx.stroke();
+  cx.strokeStyle=q[2];cx.beginPath();cx.arc(x,y,30,Math.PI,Math.PI+Math.PI*q[1]*ga);cx.stroke();
+  cx.fillStyle='#f3eee4';cx.font='700 14px IBM Plex Sans Arabic,Tahoma';cx.textAlign='center';cx.fillText(Math.round(q[1]*100*ga)+'%',x,y-4);cx.fillStyle='#a9c2c4';cx.font='12px Tahoma';cx.fillText(tr(q[0]),x,y+16);
+  if(t>9&&t<11){cx.strokeStyle=`rgba(255,106,77,${(1-(t-9)/2)})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y+20);cx.lineTo(W/2,H*.82);cx.stroke()}});
+ // decision beam
+ if(t>10.5){const k=ease((t-10.5)/1);cx.fillStyle=`rgba(60,207,145,${.25*k})`;cx.beginPath();cx.moveTo(hub[0]-6,hub[1]);cx.lineTo(hub[0]+6,hub[1]);cx.lineTo(W*.95,H);cx.lineTo(W*.05,H);cx.closePath();cx.fill()}
+ const c=CAP.filter(x=>t>=x[0]).pop();$('#mg-cap').textContent=c?c[1]:'';$('#mg-t').textContent=Math.min(t,15).toFixed(1)+' / 15 ث';
+}
+const loop=()=>{const t=(performance.now()-t0)/1000;draw(t);if(t<15)raf=requestAnimationFrame(loop);else{run=0;$('#mg-play').textContent='↻ إعادة'}};
+$('#mg-play').onclick=()=>{cancelAnimationFrame(raf);t0=performance.now();run=1;$('#mg-play').textContent='■ يعمل';loop()};
+hooks.s10=()=>setTimeout(size,60);
+}
+
+/* ---------- 12 fit ---------- */
+{
+const FIT=[['متابعة المشاريع الاستراتيجية','إدارة ومتابعة مشروع ATS متعدد الجهات'],['التنسيق بين الجهات','التعامل اليومي مع ADM وDRM وAAM'],['الحوكمة','تطوير الإجراءات والسياسات ومصفوفات المسؤوليات'],['التكامل الرقمي','ATS وCPRS وتكاملات الأنظمة وتبادل البيانات'],['تحليل البيانات','بناء مؤشرات الأداء والتقارير'],['تطوير المنصات','منصات حوكمة رقمية ولوحات مؤشرات تعمل فعليًا'],['الأتمتة','أتمتة مسارات العمل والتقارير الدورية'],['الذكاء الاصطناعي','تطبيقات عملية وتدريب وبحث علمي'],['المواصفات والمقاييس','تطوير المواصفات والمعايير الفنية ومقاييس الأداء'],['المستقبل','دكتوراه (جامعة إشبيلية) في التوأم الرقمي والنماذج البديلة والتعلم المعزز']];
+$('#fit').innerHTML=FIT.map(f=>`<div class="fit"><small>${f[0]}</small><b>${f[1]}</b></div>`).join('');
+hooks.s12=()=>$$('#s12 [data-n]').forEach(e=>{e.dataset.v=0;count(e,+e.dataset.n,'')});
+}
+hooks.s13=()=>{};
+{
+const R=[['دراسة الوضع الراهن والفجوات',1,2,'#d9bf8a'],['Quick Win: لوحة لخمسة مشاريع ذات أولوية',2,3,'#3ccf91'],['السجل الموحد والحوكمة (RACI)',2,5,'#d9bf8a'],['محفظة الخطة الخمسية ومؤشرات التنفيذ والأثر',4,6,'#d9bf8a'],['متابعة قرارات وتوجيهات ADEO',5,7,'#d9bf8a'],['الإنذار المبكر والربط الجغرافي',7,9,'#d9bf8a'],['تحليل الفجوات والمساعد الذكي',8,10,'#d9bf8a'],['التكامل مع الأنظمة القائمة',9,12,'#d9bf8a'],['التقرير الاستراتيجي وتقييم السنة',11,12,'#d9bf8a'],['التنبؤ بالتعثر ومحاكاة السيناريوهات',13,18,'#ff6a4d'],['التوأم الرقمي للخطط والمشاريع',16,24,'#ff6a4d'],['توسيع الأتمتة والتحسين المستمر',13,24,'#ff6a4d']];
+const MS=[3,6,9,12,24];
+let h=`<span></span><span class="yr y1" style="grid-column:2/14">السنة الأولى</span><span class="yr y2" style="grid-column:14/26">السنة الثانية</span><span></span>`;
+['الربع 1','الربع 2','الربع 3','الربع 4'].forEach((q,i)=>h+=`<span class="qh" style="grid-column:${2+i*3}/${5+i*3}">${q}</span>`);
+h+=`<span class="qh" style="grid-column:14/26">التحسين والتطوير</span><span></span>`;
+for(let m=1;m<=24;m++)h+=`<span class="h">${m}</span>`;
+R.forEach((r,i)=>{h+=`<span class="lb" style="grid-row:${4+i}">${r[0]}</span><span class="br" style="grid-row:${4+i};grid-column:${1+r[1]}/${2+r[2]};--c:${r[3]};--i:${i}"></span>`});
+const mr=4+R.length;h+=`<span class="lb" style="grid-row:${mr};color:var(--sand)">المخرجات</span>`;
+MS.forEach(m=>h+=`<span class="ms" style="grid-row:${mr};grid-column:${1+m}"></span>`);
+$('#gt').innerHTML=h;
+addEventListener('langchange',()=>$$('#gt .br').forEach(b=>b.style.setProperty('--o',LANG==='en'?'left':'right')));
+}
+
+$('#lang').onclick=()=>setLang(LANG==='en'?'ar':'en');if(LANG==='en')setLang('en');
+addEventListener('langchange',()=>{hooks[S[cur].id]&&hooks[S[cur].id]()});
+const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];
+S[0].classList.add('on');cur=0;go(h?h-1:0);$('#num').textContent=`${cur+1} / ${S.length}`;$('#prog i').style.width=((cur+1)/S.length*100)+'%';$$('#dots b')[cur].classList.add('on');
+}
+</script>
+</body>
+</html>
