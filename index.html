@@ -324,6 +324,43 @@ tr.r{cursor:pointer}tr.r:hover td{background:rgba(255,255,255,.06)}
 </div>
 </section>
 
+<!-- 7a2 Pulse -->
+<section class="s" id="spulse">
+<style>
+#spulse{gap:12px}#spulse h2{font-size:clamp(24px,3vw,40px)}
+.pw{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:16px;flex:1;min-height:0}
+@media(max-width:900px){.pw{grid-template-columns:1fr}}
+#pm{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(217,191,138,.35);background:radial-gradient(circle at 50% 40%,#0c3a45,#03161b 80%);min-height:340px}
+#pc{display:block;width:100%;height:100%}
+.pctl{position:absolute;inset:auto 12px 12px 12px;display:flex;gap:10px;align-items:center;background:rgba(3,22,27,.8);border:1px solid var(--line);border-radius:14px;padding:8px 12px;z-index:2}
+.pctl button{background:var(--acc);border:0;color:#fff;border-radius:10px;height:38px;min-width:44px;padding:0 12px;font-weight:700}
+#pmon{flex:1;accent-color:var(--sand);height:38px}
+#pml{min-width:92px;font-weight:700;color:var(--sand);font-size:14px}
+.pside{display:flex;flex-direction:column;gap:10px;min-height:0}
+.pk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pk div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.pk b{display:block;font-size:24px;line-height:1.1}.pk span{font-size:12px;color:var(--mute)}
+#pfeed{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:10px}
+#pfeed .ev{font-size:13px;padding:8px 10px;border-radius:12px;background:rgba(255,106,77,.1);border-inline-start:3px solid var(--acc);animation:up .4s both}
+#pfeed .ev b{color:var(--sand)}#pfeed .ev.ok{background:rgba(60,207,145,.08);border-color:var(--ok)}
+#pfeed .emp{color:var(--mute);font-size:13px;margin:auto;text-align:center}
+.plg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.plg i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#1d6170,#3ccf91,#f2b441,#ff5a4f)}
+</style>
+<span class="tag a">نبض الإمارة</span>
+<h2 class="a" style="--i:1">خريطة تتنفّس… والذكاء الاصطناعي يرى الخطر قبل أن يحمرّ</h2>
+<div class="pw">
+<div id="pm" class="a" style="--i:2"><canvas id="pc"></canvas>
+<div class="pctl"><button id="pplay" aria-label="تشغيل">▶</button><input id="pmon" type="range" min="1" max="12" value="1" step="0.05" aria-label="الشهر"><span id="pml"></span></div></div>
+<div class="pside a" style="--i:3">
+<div class="pk"><div><b id="pk1">0</b><span>مناطق ساخنة</span></div><div><b id="pk2">0</b><span>تنبيهات مبكرة</span></div><div><b id="pk3">0</b><span>أسابيع إنذار مسبق</span></div></div>
+<h3 style="font-size:15px;color:var(--sand)">تنبيهات الذكاء الاصطناعي</h3>
+<div id="pfeed"><span class="emp">شغّل الزمن لمتابعة نبض الإمارة.</span></div>
+<div class="plg"><span>هادئ</span><i></i><span>خطر</span></div>
+<p class="demo">مؤشرات ومشاريع توضيحية</p>
+</div>
+</div>
+</section>
+
 <!-- 7b AI -->
 <section class="s" id="sai">
 <style>
@@ -758,7 +795,7 @@ const EN={
 "المدد مرتبطة بإتاحة البيانات والموافقات اللازمة.":"Timelines depend on data availability and the required approvals.",
 "خطة واضحة. بيانات موثوقة.":"A clear plan. Trusted data.","أثر يمكن قياسه.":"Measurable impact.",
 "جاهز أن أبدأ من الأسبوع الأول بفهم احتياجاتكم، وأن أقدّم أول نتيجة ملموسة خلال ثلاثة أشهر.":"Ready to start in week one by understanding your needs, and to deliver the first tangible result within three months.",
-"محاكاة السيناريوهات":"Scenario simulation","ماذا لو…؟ أثر القرار قبل اتخاذه":"What if…? The impact of a decision before it is made","تأخر اعتماد التصاميم":"Design approval delay","نقص موارد المقاول":"Contractor resource shortfall","تغيير أولوية مشروع":"Project priority change","مدة التأخير":"Delay","مع تدخل المكتب":"With office intervention","أشهر تأخير في الافتتاح":"months' delay to opening","مشاريع متأثرة":"projects affected","إنجاز الخطة المتوقع هذا العام":"expected plan progress this year","أشهر تأخير في تحقق الأثر":"months' delay to impact","توصية الذكاء الاصطناعي":"AI recommendation","سيناريو ومشاريع توضيحية":"Illustrative scenario and projects","اعتماد التصاميم – الواجهة البحرية":"Design approval – Waterfront","البنية التحتية والمرافق":"Infrastructure & utilities","شبكة الطرق الداخلية":"Internal road network","المرافق المجتمعية":"Community facilities","افتتاح الحي وقياس الأثر":"District opening & impact","«عُمران» المساعد الصوتي الحي":"Omran, the live voice assistant","امسح الرمز وتحدّث معه بصوتك، بالعربية أو الإنجليزية.":"Scan the code and talk to it in Arabic or English.","اسألوا «عُمران»":"Ask Omran","امسحوا الرمز وتحدّثوا معه بصوتكم الآن.":"Scan the code and talk to it now.","«عُمران»: مساعد يفهم لغة المكتب":"Omran: an assistant that speaks the office's language","يجيب عن أسئلة الإدارة العليا بالعربية والإنجليزية، ويلخّص التقارير، ويستخرج التحديات، ويقترح أولويات التدخل. القرار يبقى للإنسان.":"It answers leadership questions in Arabic and English, summarises reports, extracts challenges and suggests intervention priorities. Decisions stay with people.","يمكن التحدث مع عُمران أيضًا من الهاتف عبر هذا الرمز.":"You can also talk to Omran from a phone using this code.","عُمران":"Omran","المساعد الذكي لمكتب ضبط التخطيط":"AI assistant of the Planning Control Office","جاهز للمحادثة الصوتية":"Ready for a voice conversation","تحدّث مع عُمران":"Talk to Omran","إنهاء المحادثة":"End conversation","التوأم الرقمي":"Digital twin","الخطة الخمسية في مجسّم حيّ للإمارة":"The five-year plan as a live model of the emirate","جارٍ تحميل التوأم الرقمي…":"Loading the digital twin…","الإنجاز الفعلي":"Actual progress","الأثر":"Impact","الفجوة":"Gap","▶ تشغيل الزمن":"▶ Play time","كل مشروع عمود":"Every project is a column","ارتفاعه يعكس الإنجاز أو الأثر أو الفجوة، ولونه حالته.":"Its height shows progress, impact or gap, and its colour shows status.","الزمن يتحرك":"Time in motion","تتبّع تطور الخطة شهرًا بشهر، ورؤية أين يتأخر التنفيذ قبل أن يتأخر الأثر.":"Follow the plan month by month, and see where delivery slips before impact does.","الطريق إلى التوأم الرقمي الكامل":"Towards a full digital twin","ربط المخططات والبيانات الجغرافية والمؤشرات في نموذج واحد يحاكي المدينة.":"Linking plans, geospatial data and KPIs in one model that simulates the city.","مجسّم ومشاريع توضيحية":"Illustrative model and projects","السابق":"Previous","▶ ابدأ العرض":"▶ Start","تخطي":"Skip","مُولَّد بالذكاء الاصطناعي":"AI-generated","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
+"محاكاة السيناريوهات":"Scenario simulation","ماذا لو…؟ أثر القرار قبل اتخاذه":"What if…? The impact of a decision before it is made","تأخر اعتماد التصاميم":"Design approval delay","نقص موارد المقاول":"Contractor resource shortfall","تغيير أولوية مشروع":"Project priority change","مدة التأخير":"Delay","مع تدخل المكتب":"With office intervention","أشهر تأخير في الافتتاح":"months' delay to opening","مشاريع متأثرة":"projects affected","إنجاز الخطة المتوقع هذا العام":"expected plan progress this year","أشهر تأخير في تحقق الأثر":"months' delay to impact","توصية الذكاء الاصطناعي":"AI recommendation","سيناريو ومشاريع توضيحية":"Illustrative scenario and projects","اعتماد التصاميم – الواجهة البحرية":"Design approval – Waterfront","البنية التحتية والمرافق":"Infrastructure & utilities","شبكة الطرق الداخلية":"Internal road network","المرافق المجتمعية":"Community facilities","افتتاح الحي وقياس الأثر":"District opening & impact","«عُمران» المساعد الصوتي الحي":"Omran, the live voice assistant","امسح الرمز وتحدّث معه بصوتك، بالعربية أو الإنجليزية.":"Scan the code and talk to it in Arabic or English.","اسألوا «عُمران»":"Ask Omran","امسحوا الرمز وتحدّثوا معه بصوتكم الآن.":"Scan the code and talk to it now.","«عُمران»: مساعد يفهم لغة المكتب":"Omran: an assistant that speaks the office's language","يجيب عن أسئلة الإدارة العليا بالعربية والإنجليزية، ويلخّص التقارير، ويستخرج التحديات، ويقترح أولويات التدخل. القرار يبقى للإنسان.":"It answers leadership questions in Arabic and English, summarises reports, extracts challenges and suggests intervention priorities. Decisions stay with people.","يمكن التحدث مع عُمران أيضًا من الهاتف عبر هذا الرمز.":"You can also talk to Omran from a phone using this code.","عُمران":"Omran","المساعد الذكي لمكتب ضبط التخطيط":"AI assistant of the Planning Control Office","جاهز للمحادثة الصوتية":"Ready for a voice conversation","تحدّث مع عُمران":"Talk to Omran","إنهاء المحادثة":"End conversation","التوأم الرقمي":"Digital twin","الخطة الخمسية في مجسّم حيّ للإمارة":"The five-year plan as a live model of the emirate","جارٍ تحميل التوأم الرقمي…":"Loading the digital twin…","الإنجاز الفعلي":"Actual progress","الأثر":"Impact","الفجوة":"Gap","▶ تشغيل الزمن":"▶ Play time","كل مشروع عمود":"Every project is a column","ارتفاعه يعكس الإنجاز أو الأثر أو الفجوة، ولونه حالته.":"Its height shows progress, impact or gap, and its colour shows status.","الزمن يتحرك":"Time in motion","تتبّع تطور الخطة شهرًا بشهر، ورؤية أين يتأخر التنفيذ قبل أن يتأخر الأثر.":"Follow the plan month by month, and see where delivery slips before impact does.","الطريق إلى التوأم الرقمي الكامل":"Towards a full digital twin","ربط المخططات والبيانات الجغرافية والمؤشرات في نموذج واحد يحاكي المدينة.":"Linking plans, geospatial data and KPIs in one model that simulates the city.","مجسّم ومشاريع توضيحية":"Illustrative model and projects","نبض الإمارة":"The emirate's pulse","خريطة تتنفّس… والذكاء الاصطناعي يرى الخطر قبل أن يحمرّ":"A breathing map… where AI sees risk before it turns red","مناطق ساخنة":"hotspots","تنبيهات مبكرة":"early alerts","أسابيع إنذار مسبق":"weeks of advance warning","تنبيهات الذكاء الاصطناعي":"AI alerts","شغّل الزمن لمتابعة نبض الإمارة.":"Play time to follow the emirate's pulse.","هادئ":"Calm","خطر":"Risk","مؤشرات ومشاريع توضيحية":"Illustrative indicators and projects","تشغيل":"Play","الشهر":"Month","السابق":"Previous","▶ ابدأ العرض":"▶ Start","تخطي":"Skip","مُولَّد بالذكاء الاصطناعي":"AI-generated","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
 };
 const RX=[
 [/^(\d+)% مقابل (\d+)% مخطط$/,'$1% vs $2% planned'],[/^المخطط (\d+)%$/,'Planned $1%'],[/^المستهدف (\d+)%$/,'Target $1%'],[/^المستهدف (\d+) أيام$/,'Target $1 days'],
@@ -998,6 +1035,49 @@ function start(){if(started){if(T&&!T.raf)T.raf=requestAnimationFrame(T.loop);re
 hooks.stw=()=>setTimeout(start,350);
 $$('.twm [data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;$$('.twm [data-m]').forEach(x=>x.classList.toggle('on',x===b))});
 $('#twplay').onclick=()=>{clearInterval(play);let m=0;grow=0;play=setInterval(()=>{m++;grow=m/12;mo.textContent=L('الشهر '+m+' من 12','Month '+m+' of 12');if(m>=12){clearInterval(play);setTimeout(()=>mo.textContent='',2500)}},450)};
+}
+
+/* ---------- pulse heatmap ---------- */
+{
+const cv=$('#pc'),cx=cv.getContext('2d'),wrap=$('#pm');let W=0,H=0,DPR=Math.min(2,devicePixelRatio||1),M=1,playing=false,raf=0,last=0;
+const LO=51.45,LA=25.35;let K=1,OX=0,OY=0;
+const pj=(lon,lat)=>[OX+(lon-LO)*K*CX,OY+(LA-lat)*K];
+// risk trajectories (illustrative)
+const R=P.map(p=>{const s=stat(p);const peak=s==='bad'?.95:s==='warn'?.68:.28;const t0=s==='bad'?3+p.id%3:s==='warn'?5+p.id%3:20;return{p,peak,t0}});
+const risk=(r,m)=>{const base=.12+.05*Math.sin(m*1.3+r.p.id);if(r.t0>12)return Math.min(.35,base+.1);const k=1/(1+Math.exp(-(m-r.t0-1.5)*1.3));return Math.min(1,base+(r.peak-base)*k)};
+const EV=[];R.forEach(r=>{if(r.t0>12)return;for(let m=1;m<=12;m+=.25){const h=1.1+(r.p.id%4)*.45;if(risk(r,m+h)>.7&&risk(r,m)<.6){const real=(()=>{for(let k=m;k<=14;k+=.25)if(risk(r,k)>=.7)return k;return m+h})();EV.push({m,r,lead:Math.round((real-m)*4.3)});break}}});
+EV.sort((a,b)=>a.m-b.m);
+const col=v=>v<.3?[29,97,112]:v<.5?[60,207,145]:v<.72?[242,180,65]:[255,90,79];
+function size(){W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ const bw=(56.1-LO)*CX,bh=LA-22.55;K=Math.min((W-30)/bw,(H-80)/bh);OX=(W-bw*K)/2;OY=(H-60-bh*K)/2+6;draw()}
+const ringPath=r=>{const pth=new Path2D();r.forEach(([x,y],i)=>{const[a,b]=pj(x,y);i?pth.lineTo(a,b):pth.moveTo(a,b)});pth.closePath();return pth};
+function draw(){if(!W)return;cx.clearRect(0,0,W,H);
+ GEO.ot.forEach(r=>{cx.fillStyle='rgba(14,61,72,.7)';cx.fill(ringPath(r))});
+ const land=new Path2D();GEO.ad.forEach(r=>land.addPath(ringPath(r)));
+ cx.fillStyle='#0f4250';cx.fill(land);
+ cx.save();cx.clip(land);cx.globalCompositeOperation='source-over';
+ const t=performance.now()/1000;
+ R.forEach(r=>{const v=risk(r,M);const[x,y]=pj(r.p.ll[1],r.p.ll[0]);const rad=K*(.18+v*.45)*(1+.06*Math.sin(t*2.5+r.p.id));const[c1,c2,c3]=col(v);
+  const g=cx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${c1},${c2},${c3},${.28+v*.42})`);g.addColorStop(.45,`rgba(${c1},${c2},${c3},${.12+v*.2})`);g.addColorStop(1,`rgba(${c1},${c2},${c3},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill()});
+ cx.restore();
+ cx.strokeStyle='rgba(217,191,138,.6)';cx.lineWidth=1;GEO.ad.forEach(r=>cx.stroke(ringPath(r)));
+ R.forEach(r=>{const v=risk(r,M);const[x,y]=pj(r.p.ll[1],r.p.ll[0]);const[c1,c2,c3]=col(v);cx.fillStyle=`rgb(${c1},${c2},${c3})`;cx.beginPath();cx.arc(x,y,3.5,0,7);cx.fill()});
+ // AI flags
+ EV.filter(e=>M>=e.m&&risk(e.r,M)<.72).forEach(e=>{const[x,y]=pj(e.r.p.ll[1],e.r.p.ll[0]);const k=(t*.8+e.r.p.id*.3)%1;cx.strokeStyle=`rgba(255,106,77,${1-k})`;cx.lineWidth=2;cx.beginPath();cx.arc(x,y,8+k*22,0,7);cx.stroke();cx.strokeStyle='#ff6a4d';cx.setLineDash([3,3]);cx.beginPath();cx.arc(x,y,10,0,7);cx.stroke();cx.setLineDash([])});
+ cx.fillStyle='rgba(217,191,138,.85)';cx.font='600 13px IBM Plex Sans Arabic,Tahoma';cx.textAlign='center';
+ [['أبوظبي',54.2,24.68],['العين',55.62,23.98],['منطقة الظفرة',53.3,23.35]].forEach(([n,lo,la])=>{const[x,y]=pj(lo,la);cx.fillText(LANG==='en'?tr(n):n,x,y)});
+}
+function ui(){const mi=Math.min(12,Math.floor(M));$('#pml').textContent=L('الشهر '+mi+' / 12','Month '+mi+' / 12');$('#pmon').value=M;
+ const hot=R.filter(r=>risk(r,M)>=.72).length,ev=EV.filter(e=>M>=e.m);$('#pk1').textContent=hot;$('#pk2').textContent=ev.length;$('#pk3').textContent=ev.length?Math.round(ev.reduce((a,e)=>a+e.lead,0)/ev.length):0;
+ $('#pk1').style.color=hot?'var(--bad)':'var(--ok)';
+ const f=$('#pfeed');const want=ev.length;if(f.dataset.n!=String(want)){f.dataset.n=want;f.innerHTML=want?ev.slice().reverse().map(e=>{const nm=LANG==='en'?tr(e.r.p.name):e.r.p.name;return `<div class="ev"><b>${L('الشهر '+Math.floor(e.m),'Month '+Math.floor(e.m))}</b> · ${nm}<br>${L('خطر تعثر متوقع خلال '+e.lead+' أسابيع، والمؤشر ما زال '+(risk(e.r,e.m)<.5?'أخضر':'أصفر')+'.','Delay risk expected within '+e.lead+' weeks, while the indicator is still '+(risk(e.r,e.m)<.5?'green':'amber')+'.')}</div>`}).join(''):`<span class="emp">${L('شغّل الزمن لمتابعة نبض الإمارة.','Play time to follow the emirate\'s pulse.')}</span>`}}
+const loop=ts=>{if(S[cur].id!=='spulse'){raf=0;return}if(playing){M+=(ts-(last||ts))/1000*.9;if(M>=12){M=12;playing=false;$('#pplay').textContent='↻'}}last=ts;draw();ui();raf=requestAnimationFrame(loop)};
+$('#pplay').onclick=()=>{if(M>=12)M=1;playing=!playing;last=0;$('#pplay').textContent=playing?'❚❚':'▶'};
+$('#pmon').oninput=e=>{M=+e.target.value;playing=false;$('#pplay').textContent='▶'};
+new ResizeObserver(size).observe(wrap);
+hooks.spulse=()=>{setTimeout(size,60);if(!raf)raf=requestAnimationFrame(loop)};
+addEventListener('langchange',()=>{$('#pfeed').dataset.n='';draw();ui()});
+ui();
 }
 /* ---------- what-if simulator ---------- */
 {
