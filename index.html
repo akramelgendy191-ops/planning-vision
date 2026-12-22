@@ -501,6 +501,26 @@ tr.r{cursor:pointer}tr.r:hover td{background:rgba(255,255,255,.06)}
 
 </div>
 
+<div id="intro">
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:none;place-items:center;transition:opacity .9s}
+#intro.on{display:grid}#intro.fade{opacity:0}
+#intro{background:radial-gradient(circle at 50% 40%,#0b3641,#020d10)}#intro video{width:min(76vw,calc(68vh*16/9));aspect-ratio:16/9;object-fit:cover;border-radius:22px;border:1px solid rgba(217,191,138,.45);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);margin-bottom:12vh}
+#icap{position:absolute;inset:auto 0 6vh 0;text-align:center;font-size:clamp(18px,2.4vw,34px);font-weight:600;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9);padding:0 6%;min-height:1.5em}
+#icap span{background:rgba(0,0,0,.45);padding:4px 16px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#iplay{position:absolute;border:0;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;font-size:22px;padding:18px 36px;box-shadow:0 0 0 0 rgba(255,106,77,.6);animation:ring 2s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 26px rgba(255,106,77,0)}100%{box-shadow:0 0 0 0 rgba(255,106,77,0)}}
+#iskip{position:absolute;top:20px;inset-inline-start:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:12px;height:44px;padding:0 18px;color:#fff}
+#ibadge{position:absolute;top:24px;inset-inline-end:24px;font-size:13px;color:#fff;background:rgba(255,106,77,.85);padding:4px 12px;border-radius:99px;display:none}
+#intro.playing #ibadge{display:block}
+</style>
+<video id="iv" src="media/intro.mp4" playsinline preload="auto"></video>
+<div id="icap"></div>
+<span id="ibadge">مُولَّد بالذكاء الاصطناعي</span>
+<button id="iplay">▶ ابدأ العرض</button>
+<button id="iskip">تخطي</button>
+</div>
+
 <nav id="bar">
 <button id="prev" aria-label="السابق">→</button>
 <button id="next" aria-label="التالي">←</button>
@@ -622,7 +642,7 @@ const EN={
 "المدد مرتبطة بإتاحة البيانات والموافقات اللازمة.":"Timelines depend on data availability and the required approvals.",
 "خطة واضحة. بيانات موثوقة.":"A clear plan. Trusted data.","أثر يمكن قياسه.":"Measurable impact.",
 "جاهز أن أبدأ من الأسبوع الأول بفهم احتياجاتكم، وأن أقدّم أول نتيجة ملموسة خلال ثلاثة أشهر.":"Ready to start in week one by understanding your needs, and to deliver the first tangible result within three months.",
-"السابق":"Previous","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
+"السابق":"Previous","▶ ابدأ العرض":"▶ Start","تخطي":"Skip","مُولَّد بالذكاء الاصطناعي":"AI-generated","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
 };
 const RX=[
 [/^(\d+)% مقابل (\d+)% مخطط$/,'$1% vs $2% planned'],[/^المخطط (\d+)%$/,'Planned $1%'],[/^المستهدف (\d+)%$/,'Target $1%'],[/^المستهدف (\d+) أيام$/,'Target $1 days'],
@@ -890,6 +910,21 @@ $('#gt').innerHTML=h;
 addEventListener('langchange',()=>$$('#gt .br').forEach(b=>b.style.setProperty('--o',LANG==='en'?'left':'right')));
 }
 
+
+window.INTRO_CUES=[[0,2.5,'السلام عليكم.','Peace be upon you.'],[2.8,5.5,'أنا النسخة الرقمية من أكرم الجندي.','I am the digital version of Akram Elgendy.'],[5.7,12.1,'صُنعتُ بالذكاء الاصطناعي في أقل من ساعة، من صورة واحدة وتسجيل صوتي.','I was made with AI in under an hour, from a single photo and a voice recording.'],[12.4,16.5,'وإذا كان الذكاء الاصطناعي قادرًا على صنعي في ساعة…','And if AI can create me in an hour…'],[16.7,20.7,'فتخيّلوا ما يمكن أن يصنعه لمكتب ضبط التخطيط.','imagine what it can do for the Planning Control Office.'],[21.1,24.1,'أترككم الآن مع أكرم الحقيقي.','I now leave you with the real Akram.']];
+/* ---------- intro (digital Akram) ---------- */
+{
+const I=$('#intro'),V=$('#iv'),cap=$('#icap');
+const CUES=window.INTRO_CUES||[];
+let shown=false;
+const showI=()=>{if(shown)return;if(!location.hash||location.hash==='#s1'){I.classList.add('on');shown=true}};V.addEventListener('loadedmetadata',showI);if(V.readyState>=1)showI();
+V.addEventListener('error',()=>I.remove());
+const close=()=>{V.pause();I.classList.add('fade');setTimeout(()=>{I.classList.remove('on');I.style.display='none'},900);go(0)};
+$('#iplay').onclick=()=>{try{V.currentTime=0;const p=V.play();p&&p.catch(()=>{})}catch(e){}$('#iplay').style.display='none';I.classList.add('playing')};
+$('#iskip').onclick=close;V.addEventListener('ended',close);
+V.addEventListener('timeupdate',()=>{const t=V.currentTime,c=CUES.find(c=>t>=c[0]&&t<c[1]);const txt=c?(LANG==='en'?c[3]:c[2]):'';if(cap.dataset.t!==txt){cap.dataset.t=txt;cap.innerHTML=txt?'<span>'+txt+'</span>':''}});
+addEventListener('keydown',e=>{if(!I.classList.contains('on')||I.style.display==='none')return;e.stopImmediatePropagation();if(e.key==='Escape')close();else if((e.key===' '||e.key==='Enter')&&V.paused)$('#iplay').click()},true);
+}
 $('#lang').onclick=()=>setLang(LANG==='en'?'ar':'en');if(LANG==='en')setLang('en');
 addEventListener('langchange',()=>{hooks[S[cur].id]&&hooks[S[cur].id]()});
 const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];
