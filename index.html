@@ -284,6 +284,46 @@ tr.r{cursor:pointer}tr.r:hover td{background:rgba(255,255,255,.06)}
 </div>
 </section>
 
+<!-- 7a Digital twin -->
+<section class="s" id="stw">
+<style>
+#stw{gap:12px}
+#stw h2{font-size:clamp(24px,3vw,40px)}
+.tww{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;flex:1;min-height:0}
+@media(max-width:900px){.tww{grid-template-columns:1fr}}
+#tw{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(217,191,138,.35);background:radial-gradient(circle at 50% 35%,#0f4552,#041a20 75%);min-height:360px;cursor:grab;touch-action:none}
+#tw:active{cursor:grabbing}
+#tw canvas{display:block;width:100%;height:100%}
+#twld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+#twtip{position:absolute;pointer-events:none;background:rgba(4,26,32,.92);border:1px solid var(--sand);border-radius:12px;padding:8px 12px;font-size:13px;display:none;max-width:240px;z-index:2}
+#twtip b{color:var(--sand);display:block}
+.twm{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.twm button{background:rgba(4,26,32,.8);border:1px solid var(--line);border-radius:10px;height:38px;padding:0 12px;font-size:13px}
+.twm button.on{background:var(--sand);color:#072730;border-color:var(--sand);font-weight:600}
+#twmo:empty{display:none}#twmo{position:absolute;bottom:12px;inset-inline-start:12px;font-size:13px;color:var(--sand);background:rgba(4,26,32,.8);padding:4px 12px;border-radius:99px;z-index:2}
+.twside{display:flex;flex-direction:column;gap:10px}
+.twc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.twc b{display:block;color:var(--sand);margin-bottom:4px}
+.twc p{font-size:14px;color:var(--mute)}
+.twl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.twl span{display:flex;align-items:center;gap:8px}.twl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+<span class="tag a">التوأم الرقمي</span>
+<h2 class="a" style="--i:1">الخطة الخمسية في مجسّم حيّ للإمارة</h2>
+<div class="tww">
+<div id="tw" class="a" style="--i:2"><div id="twld">جارٍ تحميل التوأم الرقمي…</div>
+<div class="twm"><button data-m="act" class="on">الإنجاز الفعلي</button><button data-m="imp">الأثر</button><button data-m="gap">الفجوة</button><button id="twplay">▶ تشغيل الزمن</button></div>
+<span id="twmo"></span><div id="twtip"></div></div>
+<div class="twside a" style="--i:3">
+<div class="twc"><b>كل مشروع عمود</b><p>ارتفاعه يعكس الإنجاز أو الأثر أو الفجوة، ولونه حالته.</p></div>
+<div class="twc"><b>الزمن يتحرك</b><p>تتبّع تطور الخطة شهرًا بشهر، ورؤية أين يتأخر التنفيذ قبل أن يتأخر الأثر.</p></div>
+<div class="twc"><b>الطريق إلى التوأم الرقمي الكامل</b><p>ربط المخططات والبيانات الجغرافية والمؤشرات في نموذج واحد يحاكي المدينة.</p></div>
+<div class="twc twl"><span><i style="background:#3ccf91"></i>على المسار</span><span><i style="background:#f2b441"></i>يحتاج متابعة</span><span><i style="background:#ff5a4f"></i>متعثر</span></div>
+<p class="demo">مجسّم ومشاريع توضيحية</p>
+</div>
+</div>
+</section>
+
 <!-- 7b AI -->
 <section class="s" id="sai">
 <style>
@@ -718,7 +758,7 @@ const EN={
 "المدد مرتبطة بإتاحة البيانات والموافقات اللازمة.":"Timelines depend on data availability and the required approvals.",
 "خطة واضحة. بيانات موثوقة.":"A clear plan. Trusted data.","أثر يمكن قياسه.":"Measurable impact.",
 "جاهز أن أبدأ من الأسبوع الأول بفهم احتياجاتكم، وأن أقدّم أول نتيجة ملموسة خلال ثلاثة أشهر.":"Ready to start in week one by understanding your needs, and to deliver the first tangible result within three months.",
-"محاكاة السيناريوهات":"Scenario simulation","ماذا لو…؟ أثر القرار قبل اتخاذه":"What if…? The impact of a decision before it is made","تأخر اعتماد التصاميم":"Design approval delay","نقص موارد المقاول":"Contractor resource shortfall","تغيير أولوية مشروع":"Project priority change","مدة التأخير":"Delay","مع تدخل المكتب":"With office intervention","أشهر تأخير في الافتتاح":"months' delay to opening","مشاريع متأثرة":"projects affected","إنجاز الخطة المتوقع هذا العام":"expected plan progress this year","أشهر تأخير في تحقق الأثر":"months' delay to impact","توصية الذكاء الاصطناعي":"AI recommendation","سيناريو ومشاريع توضيحية":"Illustrative scenario and projects","اعتماد التصاميم – الواجهة البحرية":"Design approval – Waterfront","البنية التحتية والمرافق":"Infrastructure & utilities","شبكة الطرق الداخلية":"Internal road network","المرافق المجتمعية":"Community facilities","افتتاح الحي وقياس الأثر":"District opening & impact","«عُمران» المساعد الصوتي الحي":"Omran, the live voice assistant","امسح الرمز وتحدّث معه بصوتك، بالعربية أو الإنجليزية.":"Scan the code and talk to it in Arabic or English.","اسألوا «عُمران»":"Ask Omran","امسحوا الرمز وتحدّثوا معه بصوتكم الآن.":"Scan the code and talk to it now.","«عُمران»: مساعد يفهم لغة المكتب":"Omran: an assistant that speaks the office's language","يجيب عن أسئلة الإدارة العليا بالعربية والإنجليزية، ويلخّص التقارير، ويستخرج التحديات، ويقترح أولويات التدخل. القرار يبقى للإنسان.":"It answers leadership questions in Arabic and English, summarises reports, extracts challenges and suggests intervention priorities. Decisions stay with people.","يمكن التحدث مع عُمران أيضًا من الهاتف عبر هذا الرمز.":"You can also talk to Omran from a phone using this code.","عُمران":"Omran","المساعد الذكي لمكتب ضبط التخطيط":"AI assistant of the Planning Control Office","جاهز للمحادثة الصوتية":"Ready for a voice conversation","تحدّث مع عُمران":"Talk to Omran","إنهاء المحادثة":"End conversation","السابق":"Previous","▶ ابدأ العرض":"▶ Start","تخطي":"Skip","مُولَّد بالذكاء الاصطناعي":"AI-generated","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
+"محاكاة السيناريوهات":"Scenario simulation","ماذا لو…؟ أثر القرار قبل اتخاذه":"What if…? The impact of a decision before it is made","تأخر اعتماد التصاميم":"Design approval delay","نقص موارد المقاول":"Contractor resource shortfall","تغيير أولوية مشروع":"Project priority change","مدة التأخير":"Delay","مع تدخل المكتب":"With office intervention","أشهر تأخير في الافتتاح":"months' delay to opening","مشاريع متأثرة":"projects affected","إنجاز الخطة المتوقع هذا العام":"expected plan progress this year","أشهر تأخير في تحقق الأثر":"months' delay to impact","توصية الذكاء الاصطناعي":"AI recommendation","سيناريو ومشاريع توضيحية":"Illustrative scenario and projects","اعتماد التصاميم – الواجهة البحرية":"Design approval – Waterfront","البنية التحتية والمرافق":"Infrastructure & utilities","شبكة الطرق الداخلية":"Internal road network","المرافق المجتمعية":"Community facilities","افتتاح الحي وقياس الأثر":"District opening & impact","«عُمران» المساعد الصوتي الحي":"Omran, the live voice assistant","امسح الرمز وتحدّث معه بصوتك، بالعربية أو الإنجليزية.":"Scan the code and talk to it in Arabic or English.","اسألوا «عُمران»":"Ask Omran","امسحوا الرمز وتحدّثوا معه بصوتكم الآن.":"Scan the code and talk to it now.","«عُمران»: مساعد يفهم لغة المكتب":"Omran: an assistant that speaks the office's language","يجيب عن أسئلة الإدارة العليا بالعربية والإنجليزية، ويلخّص التقارير، ويستخرج التحديات، ويقترح أولويات التدخل. القرار يبقى للإنسان.":"It answers leadership questions in Arabic and English, summarises reports, extracts challenges and suggests intervention priorities. Decisions stay with people.","يمكن التحدث مع عُمران أيضًا من الهاتف عبر هذا الرمز.":"You can also talk to Omran from a phone using this code.","عُمران":"Omran","المساعد الذكي لمكتب ضبط التخطيط":"AI assistant of the Planning Control Office","جاهز للمحادثة الصوتية":"Ready for a voice conversation","تحدّث مع عُمران":"Talk to Omran","إنهاء المحادثة":"End conversation","التوأم الرقمي":"Digital twin","الخطة الخمسية في مجسّم حيّ للإمارة":"The five-year plan as a live model of the emirate","جارٍ تحميل التوأم الرقمي…":"Loading the digital twin…","الإنجاز الفعلي":"Actual progress","الأثر":"Impact","الفجوة":"Gap","▶ تشغيل الزمن":"▶ Play time","كل مشروع عمود":"Every project is a column","ارتفاعه يعكس الإنجاز أو الأثر أو الفجوة، ولونه حالته.":"Its height shows progress, impact or gap, and its colour shows status.","الزمن يتحرك":"Time in motion","تتبّع تطور الخطة شهرًا بشهر، ورؤية أين يتأخر التنفيذ قبل أن يتأخر الأثر.":"Follow the plan month by month, and see where delivery slips before impact does.","الطريق إلى التوأم الرقمي الكامل":"Towards a full digital twin","ربط المخططات والبيانات الجغرافية والمؤشرات في نموذج واحد يحاكي المدينة.":"Linking plans, geospatial data and KPIs in one model that simulates the city.","مجسّم ومشاريع توضيحية":"Illustrative model and projects","السابق":"Previous","▶ ابدأ العرض":"▶ Start","تخطي":"Skip","مُولَّد بالذكاء الاصطناعي":"AI-generated","التالي":"Next","ملء الشاشة":"Full screen","⛶ ملء الشاشة":"⛶ Full screen","8 أيام":"8 days"
 };
 const RX=[
 [/^(\d+)% مقابل (\d+)% مخطط$/,'$1% vs $2% planned'],[/^المخطط (\d+)%$/,'Planned $1%'],[/^المستهدف (\d+)%$/,'Target $1%'],[/^المستهدف (\d+) أيام$/,'Target $1 days'],
@@ -898,6 +938,64 @@ m.addEventListener('mouseover',info);m.addEventListener('click',info);
 }
 
 
+
+/* ---------- digital twin (three.js) ---------- */
+{
+let T=null,started=false,metric='act',grow=1,play=null;
+const box=$('#tw'),tip=$('#twtip'),mo=$('#twmo');
+const LAND=[[[40,160],[60,135],[120,130],[230,150],[260,200],[250,300],[200,330],[60,320],[35,250]],[[230,150],[280,128],[330,130],[380,150],[420,190],[400,250],[330,270],[260,260],[260,200]],[[420,190],[470,170],[540,200],[560,270],[520,320],[440,320],[400,250]]];
+const REG=[['الظفرة',140,250],['أبوظبي',330,205],['العين',485,265]];
+const CITY=[[320,150,55,40],[490,250,40,30],[150,215,35,22],[120,190,20,10]];
+const inPoly=(x,y,pts)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+const X=x=>(x-300),Z=y=>(y-225);
+const tx=t=>LANG==='en'?tr(t):t;
+const val=p=>metric==='act'?p.act:metric==='imp'?p.imp:Math.max(4,(p.plan-p.act)*4);
+function label(txt){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='600 30px IBM Plex Sans Arabic,Tahoma,sans-serif';g.textAlign='center';g.fillStyle='rgba(217,191,138,.95)';g.fillText(txt,128,42);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sp.scale.set(60,15,1);return sp}
+function init(){
+ const W=box.clientWidth,H=box.clientHeight;const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.setSize(W,H);box.prepend(r.domElement);$('#twld').remove();
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x041a20,420,900);
+ const cam=new THREE.PerspectiveCamera(42,W/H,1,2000);
+ sc.add(new THREE.HemisphereLight(0xbfe3ee,0x0a2a33,.85));const dl=new THREE.DirectionalLight(0xffe2b0,.8);dl.position.set(-200,300,150);sc.add(dl);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(1400,1000),new THREE.MeshStandardMaterial({color:0x07303b,roughness:.4,metalness:.2}));sea.rotation.x=-Math.PI/2;sea.position.y=-3;sc.add(sea);
+ const grid=new THREE.GridHelper(1000,50,0x1b6170,0x123f4a);grid.position.y=-2.9;grid.material.transparent=true;grid.material.opacity=.35;sc.add(grid);
+ const lc=[0x1a5563,0x1d6170,0x195260];
+ LAND.forEach((pts,i)=>{const sh=new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(X(x),-Z(y))));const g=new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:false});const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:lc[i],roughness:.85}));m.rotation.x=-Math.PI/2;m.position.y=-3;sc.add(m);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xd9bf8a,transparent:true,opacity:.35}));e.rotation.x=-Math.PI/2;e.position.y=-3;sc.add(e)});
+ const bg=new THREE.BoxGeometry(1,1,1),bm=new THREE.MeshStandardMaterial({color:0x2a7383,roughness:.6,transparent:true,opacity:.75});
+ let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ CITY.forEach(([cx,cy,rad,n])=>{for(let k=0;k<n*3&&k<200;k++){const a=rnd()*6.283,d=Math.sqrt(rnd())*rad,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.7;if(!LAND.some(L=>inPoly(x,y,L)))continue;const h=2+Math.pow(rnd(),3)*(rad>50?38:16)*(1-d/rad);const b=new THREE.Mesh(bg,bm);b.scale.set(3+rnd()*3,h,3+rnd()*3);b.position.set(X(x),h/2,Z(y));sc.add(b)}});
+ REG.forEach(([t,x,y])=>{const sp=label(tx(t));sp.userData.ar=t;sp.position.set(X(x),30,Z(y)+18);sc.add(sp)});
+ const cols=P.map(p=>{const s=stat(p);const col=s==='ok'?0x3ccf91:s==='warn'?0xf2b441:0xff5a4f;
+  const g=new THREE.Group();g.position.set(X(p.xy[0]),0,Z(p.xy[1]));
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,1,20),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.35,roughness:.3}));m.position.y=.5;g.add(m);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(4.5,6,32),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.3;g.add(ring);
+  m.userData.p=p;sc.add(g);return{g,m,ring,p,s}});
+ let th=.6,ph=.95,dist=470,drag=null,idle=0;
+ const place=()=>{cam.position.set(Math.sin(th)*Math.cos(ph)*dist*-1,Math.sin(ph)*dist,Math.cos(th)*Math.cos(ph)*dist);cam.lookAt(10,0,30)};
+ box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,th,ph];box.setPointerCapture(e.pointerId);idle=0});
+ box.addEventListener('pointerup',()=>drag=null);
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+ box.addEventListener('pointermove',e=>{const R=box.getBoundingClientRect();if(drag){th=drag[2]-(e.clientX-drag[0])*.006;ph=Math.max(.35,Math.min(1.35,drag[3]+(e.clientY-drag[1])*.004));tip.style.display='none';return}
+  mv.set((e.clientX-R.left)/R.width*2-1,-(e.clientY-R.top)/R.height*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(cols.map(c=>c.m))[0];
+  if(hit){const p=hit.object.userData.p,s=stat(p);tip.innerHTML='';const b=document.createElement('b');b.textContent=tx(p.name);tip.appendChild(b);tip.append(L(`الإنجاز ${p.act}% · المخطط ${p.plan}% · الأثر ${p.imp}%`,`Progress ${p.act}% · Planned ${p.plan}% · Impact ${p.imp}%`));tip.appendChild(document.createElement('br'));tip.append(tx(p.own)+' · '+tx(SL[s]));tip.style.display='block';tip.style.left=Math.min(R.width-250,e.clientX-R.left+14)+'px';tip.style.top=(e.clientY-R.top+14)+'px'}else tip.style.display='none'});
+ box.addEventListener('pointerleave',()=>tip.style.display='none');
+ box.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(220,Math.min(720,dist+e.deltaY*.4));idle=0},{passive:false});
+ const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(box);
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const loop=t=>{if(!S[cur]||S[cur].id!=='stw'){T.raf=0;return}
+  if(!drag&&!RM){idle++;if(idle>90)th+=.0016}
+  cols.forEach(c=>{const target=Math.max(1,val(c.p)*.9*grow);c.m.scale.y+=(target-c.m.scale.y)*.08;c.m.position.y=c.m.scale.y/2;if(c.s!=='ok'&&!RM){const k=(t/900+c.p.id)%1;c.ring.scale.setScalar(1+k*1.6);c.ring.material.opacity=.7*(1-k)}});
+  place();r.render(sc,cam);T.raf=requestAnimationFrame(loop)};
+ T={loop,raf:0,sc};T.raf=requestAnimationFrame(loop);
+ addEventListener('langchange',()=>sc.children.forEach(o=>{if(o.isSprite&&o.userData.ar){const n=label(tx(o.userData.ar));o.material=n.material}}));
+}
+function start(){if(started){if(T&&!T.raf)T.raf=requestAnimationFrame(T.loop);return}started=true;
+ const go=()=>{try{init()}catch(e){$('#twld')&&($('#twld').textContent=L('المتصفح لا يدعم العرض ثلاثي الأبعاد.','This browser does not support 3D.'))}};
+ if(window.THREE)return go();const sc=document.createElement('script');sc.src='media/three.min.js';sc.onload=go;sc.onerror=()=>{const s2=document.createElement('script');s2.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s2.onload=go;document.head.appendChild(s2)};document.head.appendChild(sc)}
+hooks.stw=()=>setTimeout(start,350);
+$$('.twm [data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;$$('.twm [data-m]').forEach(x=>x.classList.toggle('on',x===b))});
+$('#twplay').onclick=()=>{clearInterval(play);let m=0;grow=0;play=setInterval(()=>{m++;grow=m/12;mo.textContent=L('الشهر '+m+' من 12','Month '+m+' of 12');if(m>=12){clearInterval(play);setTimeout(()=>mo.textContent='',2500)}},450)};
+}
 /* ---------- what-if simulator ---------- */
 {
 const PR=[['اعتماد التصاميم – الواجهة البحرية',1,3],['البنية التحتية والمرافق',3,5],['شبكة الطرق الداخلية',4,5],['المرافق المجتمعية',6,5],['افتتاح الحي وقياس الأثر',10,3]];
