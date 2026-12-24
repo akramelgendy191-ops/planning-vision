@@ -697,7 +697,7 @@ tr.r{cursor:pointer}tr.r:hover td{background:rgba(255,255,255,.06)}
 <div class="ishade"></div><div id="igrid"></div>
 <svg id="imap" viewBox="0 0 540 350" aria-hidden="true"></svg>
 <div id="iline"></div>
-<div id="ititle"><b>من الخطة… <i>إلى الأثر</i></b><hr><span>مكتب ضبط التخطيط · مركز التخطيط العمراني والتراخيص</span></div>
+<div id="ititle"><b id="itt"></b><hr><span>مكتب ضبط التخطيط · مركز التخطيط العمراني والتراخيص</span></div>
 <div id="ibar"><i></i></div>
 <span id="iorg">مكتب ضبط التخطيط</span>
 <audio id="ia" src="media/vo.mp3" preload="auto"></audio>
@@ -842,7 +842,7 @@ function tr(t){const k=t.trim();if(!AR.test(k))return t;if(EN[k]!=null)return t.
 let LANG='ar';try{LANG=localStorage.getItem('deckLang')||'ar'}catch(e){}
 const ORIG=new WeakMap();
 const L=(ar,en)=>LANG==='en'?en:ar;
-function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('script,style,.msg,#omtr,#iline')?1:2});let n;while(n=w.nextNode())doNode(n)}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('script,style,.msg,#omtr,#iline,#itt,#iorg')?1:2});let n;while(n=w.nextNode())doNode(n)}
 function doNode(n){if(LANG==='en'){if(!AR.test(n.nodeValue))return;const o=n.nodeValue,t=tr(o);if(t!==o){ORIG.set(n,o);n.nodeValue=t}}else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}}
 const MO=new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')doNode(m.target);else m.addedNodes.forEach(x=>x.nodeType===3?doNode(x):x.nodeType===1&&walk(x))}});
 MO.observe(document.body,{subtree:true,childList:true,characterData:true});
@@ -1261,7 +1261,8 @@ I.classList.toggle('mapon',t>=12.1&&t<19.7);I.classList.toggle('end',t>=19.7);ra
 $('#iplay').onclick=()=>{if(started)return;started=true;try{A.currentTime=0;const p=A.play();p&&p.catch(()=>{})}catch(e){}$('#iplay').style.display='none';I.classList.add('playing');raf=requestAnimationFrame(tick)};
 A.addEventListener('ended',()=>setTimeout(close,1800));$('#iskip').onclick=close;
 A.addEventListener('error',()=>{if(!started){I.classList.remove('on');I.remove()}});
-addEventListener('langchange',()=>{if(cueI>=0)render(cueI)});
+const ttl=()=>{$('#itt').innerHTML=LANG==='en'?'From plan… <i>to impact</i>':'من الخطة… <i>إلى الأثر</i>';$('#itt').dir=LANG==='en'?'ltr':'rtl';$('#iorg').textContent=LANG==='en'?'Planning Control Office':'مكتب ضبط التخطيط'};ttl();
+addEventListener('langchange',()=>{ttl();if(cueI>=0)render(cueI)});
 addEventListener('keydown',e=>{if(!I.isConnected||!I.classList.contains('on')||I.style.display==='none'||I.classList.contains('fade'))return;e.stopImmediatePropagation();if(e.key==='Escape')close();else if((e.key===' '||e.key==='Enter')&&!started)$('#iplay').click()},true);
 }
 $('#lang').onclick=()=>setLang(LANG==='en'?'ar':'en');if(LANG==='en')setLang('en');
